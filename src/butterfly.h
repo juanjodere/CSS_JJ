@@ -1,7 +1,5 @@
 #pragma once
-#include "vector2D.h"
-#include "rectangle.h"
-#include "texture.h"
+
 #include "MobileObject.h"
 
 
@@ -9,7 +7,7 @@ constexpr float DIRECTION_CHANGING_TIME = 500;
 
 constexpr float FALLING_VEL = 0.45;
 
-class Game;
+class MobileObject;
 
 class butterfly : public MobileObject
 {
@@ -39,11 +37,11 @@ private:
 
 public:
 
-	butterfly(Game* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel, int anim = 0) :
+	butterfly(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel, int anim = 0) :
 		MobileObject(myGame, myTexture, myPos, myWidht, myHeight, myVel, anim)
 	{};
 
-	butterfly(Game * game, Texture * myTexture, istream & juegoGuardado);
+	butterfly(GameState * game, Texture * myTexture, istream & juegoGuardado);
 
 	bool update(float dt) override;
 

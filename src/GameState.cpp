@@ -1,0 +1,18 @@
+#include "GameState.h"
+
+GameObject* GameState::addObj(GameObject* object) {
+	auto it = gameObjects.end();
+	gameObjects.insert(it, object);
+
+	return object;
+}
+EventHandler* GameState::addEventListener(EventHandler* listener) {
+	auto it = eventHandlers.end();
+	eventHandlers.insert(it, listener);
+
+	return listener;
+}
+Game* GameState::getGame() const {
+	
+	return game;
+}

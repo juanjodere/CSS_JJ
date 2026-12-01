@@ -2,7 +2,7 @@
 
 #include "MobileObject.h"
 
-MobileObject::MobileObject(Game* game, Texture* myTexture, istream& juegoGuardado) : SceneObject(game, myTexture, juegoGuardado){
+MobileObject::MobileObject(GameState* game, Texture* myTexture, istream& juegoGuardado) : SceneObject(game, myTexture, juegoGuardado){
 
 	char clave = juegoGuardado.get();
 	string u_str;

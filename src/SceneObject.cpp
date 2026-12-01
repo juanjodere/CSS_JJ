@@ -6,7 +6,7 @@
 #include "SceneObject.h"
 
 
-SceneObject::SceneObject(Game* game, Texture* myTexture, istream& juego): GameObject(game), text(myTexture) {
+SceneObject::SceneObject(GameState* game, Texture* myTexture, istream& juego): GameObject(game), text(myTexture) {
 	
 	char clave = juego.get();
 	clave = juego.get();
@@ -71,4 +71,8 @@ bool SceneObject::hit(const Rectangle& collisioner) {
 void SceneObject::saveObj(ostream& archivo) {
 	archivo << " " << pos.getTopLeftCorner().getX() << " " << pos.getTopLeftCorner().getY();
 	archivo << " " << width << " " << height << " ";
+}
+
+PlayState* SceneObject::getState() {
+	return static_cast<PlayState*>(gameState);
 }

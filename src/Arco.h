@@ -2,14 +2,14 @@
 
 #pragma once
 
-#include "vector2D.h"
-#include "texture.h"
 #include "SceneObject.h"
+#include "EventHandler.h"
 
 //Declaracioón anticipada
-//class Game;
+class PlayState;
+class SceneObject;
 
-class Arco : public SceneObject {
+class Arco : public SceneObject, public EventHandler {
 private:
 	// La velocidad a la que se moverá el arco.
 	Vector2D<float> vel;
@@ -25,17 +25,23 @@ private:
 
 public:
 
-	Arco(Game* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel) :
+	Arco(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel) :
 		SceneObject(myGame, myTexture, myPos, myWidht, myHeight),
 		vel(myVel)
 	{};
 
 	void move(Vector2D<float> vel, float dir, int dt); // Realiza el movimiento del objeto cambiando la posición del rect pos en función de la velocidad, dirección y deltaTime.
 
-	void handleEvent(const SDL_Event& event); // Maneja el input del jugador y cambia su estado (dir) en función de él.
+	void handleEvent(const SDL_Event& event) override; // Maneja el input del jugador y cambia su estado (dir) en función de él.
 
 	bool update(float dt) override; // Cambia el estado (pos) en función de la dirección de movimiento (dir).
 	
 	void setNumArrows(int na); // Cambia el número de flechas disponibles. Se llama al cargar un nivel desde un archivo.
+
+	float getX();
+
+	float getY();
+
+	void setPos(float x, float y);
 
 };

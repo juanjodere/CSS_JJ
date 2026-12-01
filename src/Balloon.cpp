@@ -3,7 +3,7 @@
 
 const int textureSize = 256;
 
-Balloon::Balloon(Game* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado){
+Balloon::Balloon(GameState* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado){
 
 	char clave = juegoGuardado.get();
 	string c;

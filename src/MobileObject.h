@@ -4,10 +4,9 @@
 // otros factores.
 
 #pragma once
-#include "vector2D.h"
 #include "SceneObject.h"
-
-class Game;
+ 
+//class SceneObject;
 
 class MobileObject: public SceneObject
 {
@@ -17,13 +16,13 @@ protected:
 
 public:
 
-	MobileObject(Game* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel, int anim = 0) :
+	MobileObject(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel, int anim = 0) :
 		SceneObject(myGame, myTexture, myPos, myWidht, myHeight, anim),
 		vel(myVel)
 	{};
 
 
-	MobileObject(Game* game, Texture* myTexture, istream &juegoGuardado);
+	MobileObject(GameState* game, Texture* myTexture, istream &juegoGuardado);
 	
 	bool update(float dt) override; // Realiza un desplazamiento (cambiando pos) en función de la velocidad y el deltaTime.
 

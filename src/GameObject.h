@@ -2,24 +2,26 @@
 
 // Esta clase es un objeto del juego. Será una clase abstracta con métodos para actualizar su estado cada ciclo
 // (update), y otra para dibujarse en pantalla (render).
-
 #pragma once
-class Game;
+
+#include "GameState.h"
+
+class GameState;
 
 class GameObject
 {
+
 protected:
+	GameState* gameState; // Puntero al GameState
 
-	Game* _game; // Puntero al Game
-
-	GameObject(Game* myGame) :
-		_game(myGame)
+	GameObject(GameState* myGame) :
+		gameState(myGame)
 	{};
 	
 public:
 
 	 ~GameObject() {
-		_game = nullptr;
+		 gameState = nullptr;
 	};
 
 	virtual bool update(float dt) = 0; // Actualiza el estado del objeto en función de su lógica.

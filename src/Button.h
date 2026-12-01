@@ -1,0 +1,28 @@
+#pragma once
+
+#include "Label.h"
+#include "eventHandler.h" 
+
+using Callback = function<void(Game* game)>;
+
+class Button : public Label, public EventHandler
+{
+private:
+
+	Callback cb;
+
+public:
+
+	Button(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight) :
+		Label(myGame, myTexture, myPos, myWidht, myHeight)
+	{};
+
+	void connect(Callback);
+
+	bool update(float dt) override; 
+	
+	void render() const override; // Renderiza un objeto en función de su rectángulo pos, con la textura text.
+
+	void handleEvent(const SDL_Event& event) override;
+};
+

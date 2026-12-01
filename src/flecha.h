@@ -2,25 +2,22 @@
 
 #pragma once
 
-#include "vector2D.h"
-#include "texture.h"
 #include "MobileObject.h"
 
+
 //Declaracioón anticipada
-class Game;
 
 
 class flecha : public MobileObject
 {
 public:
 
-	flecha(Game* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel) :
+	flecha(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel) :
 		MobileObject(myGame, myTexture, myPos, myWidht, myHeight, myVel)
 	{};
 
-	flecha(Game* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado) { SceneObject::render(); };
-
-	~flecha();
+	flecha(GameState* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado) { };
+	
 
 	bool update(float dt) override; // Actualiza el estado de la flecha (pos) y devuelve false si se tiene que eliminar.
 

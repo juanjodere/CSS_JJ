@@ -1,11 +1,9 @@
-#include "butterfly.h"
-#include "game.h"
-#include <random>
+#include "butterfly.h"  
 
 //Random Generator
 //std::mt19937_64 randomGenerator;
 
-butterfly::butterfly(Game* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado) {
+butterfly::butterfly(GameState* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado) {
 
 	char clave = juegoGuardado.get();
 	string a;
@@ -62,12 +60,12 @@ void butterfly::manageMovement(float dt) {
 
 void butterfly::manageBorders(){
 
-	if (pos.getTopLeftCorner().getY() < 0 || pos.getTopLeftCorner().getY() + pos.getHeight() > _game->WINDOW_HEIGHT) {
+	if (pos.getTopLeftCorner().getY() < 0 || pos.getTopLeftCorner().getY() + pos.getHeight() > getState()->getGame()->WINDOW_HEIGHT) {
 
 		giveDirection(1, -1) ;
 
 	}
-	else if (pos.getTopLeftCorner().getX() < 0 || pos.getTopLeftCorner().getX() + pos.getWidth() < _game->WINDOW_WIDTH) {
+	else if (pos.getTopLeftCorner().getX() < 0 || pos.getTopLeftCorner().getX() + pos.getWidth() < getState()->getGame()->WINDOW_WIDTH) {
 
 		giveDirection(-1, 1);
 
@@ -130,7 +128,7 @@ void butterfly::Fall(float dt) {
 
 bool butterfly::manageDeleting() {
 
-	if (pos.getTopLeftCorner().getY() + pos.getHeight() <= 0) return false;
+	if (pos.getTopLeftCorner().getY() + pos.getHeight() >= getState()->getGame()->WINDOW_HEIGHT) return false;
 	else return true;// Si sale de la pantalla.
 
 }

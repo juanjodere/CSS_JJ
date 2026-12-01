@@ -1,0 +1,11 @@
+Juan José de Reyna Godoy y Camilo Sandoval Sánchez.
+
+No hay funcionalidades opcionales.
+
+Las mariposas no se mueven aleatoriamente cada x tiempo.
+
+Las flechas no se renderizan tras cargarlas desde archivo con ctrl + o.
+
+No se guarda ni carga la posición del arco al cargar partidas.
+
+No se cuenta la puntuación.

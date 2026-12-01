@@ -8,6 +8,8 @@
 //
 
 #include "game.h"
+#include "PlayState.h"
+#include "MainMenuState.h"
 
 string lvl1 = "1.txt";
 string lvl2 = "2.txt";
@@ -17,9 +19,10 @@ string lvl2 = "2.txt";
 int main(int argc, char* argv[])
 {
 	try {
-		Game myGame = Game(); // Crea.
-		myGame.LoadLevel(lvl1); // Lee un nivel.
-		myGame.run(); // Empieza el juego.
+		Game* myGameApp = new Game(); // Crea.
+		MainMenuState* game = new MainMenuState(myGameApp);
+		(*myGameApp).pushState(game); // Lee un nivel.
+		(*myGameApp).run(); // Empieza el juego.
 	}
 	catch (GameError error) {
 		

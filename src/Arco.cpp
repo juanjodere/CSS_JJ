@@ -1,4 +1,4 @@
-#include "game.h"
+
 #include "Arco.h"
 
 // Mueve el rectángulo pos del arco en función de la velocidad, la dirección, y el tiempo desde el último movimiento.
@@ -15,7 +15,7 @@ void
 Arco::move(Vector2D<float> vel, float dir, int dt) {
 	if (pos.getTopLeftCorner().getY() < 0 && dir == -1)
 		dir = 0;
-	else if (pos.getTopLeftCorner().getY() + pos.getHeight() > _game->WINDOW_HEIGHT && dir == 1)
+	else if (pos.getTopLeftCorner().getY() + pos.getHeight() > getState()->getGame()->WINDOW_HEIGHT && dir == 1)
 		dir = 0;
 	else
 	pos.move(vel * dir * dt);
@@ -43,7 +43,7 @@ Arco::handleEvent(const SDL_Event& event) {
 			// Dispara
 			if (!descargado) {
 				descargado = true;
-				_game->createArrow({ 2, 39 }, pos.getTopLeftCorner());
+				getState()->createArrow({2, 39}, pos.getTopLeftCorner());
 				numFlechas--;
 			}
 		}
@@ -59,7 +59,7 @@ Arco::handleEvent(const SDL_Event& event) {
 		if (flags & SDL_BUTTON_MASK(SDL_BUTTON_LEFT)) { // Click izquierdo.
 			if (!descargado) {
 				descargado = true; 
-				_game->createArrow({ 2, 39 }, pos.getTopLeftCorner());
+				getState()->createArrow({2, 39}, pos.getTopLeftCorner());
 				numFlechas--;
 			}
 		}
@@ -69,7 +69,20 @@ Arco::handleEvent(const SDL_Event& event) {
 	}
 }
 
-// Recibe un número de flechas iniciales, y lo guarda. Cuando numFlechas sea 0, no podrá disparar ni recargar.
+
 void Arco::setNumArrows(int na) {
 	numFlechas = na;
 }
+
+float Arco::getX() {
+	return pos.getTopLeftCorner().getX();
+}
+
+float Arco::getY() {
+	return pos.getTopLeftCorner().getY();
+}
+
+void Arco::setPos(float x, float y) {
+	pos = Rectangle({x, y}, width, height);
+}
+

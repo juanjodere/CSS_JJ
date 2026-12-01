@@ -2,15 +2,14 @@
 
 #pragma once
 
-#include "vector2D.h"
-#include "rectangle.h"
-#include "texture.h"
 #include "MobileObject.h"
+
 
 // Tiempo que pasa entre un frame y otro en la animación de destruir.
 constexpr float CICLES_BETWEEN_FRAMES = 150;
 
-class Game;
+class PlayState;
+class MobileObject;
 
 class Balloon : public MobileObject
 {
@@ -23,11 +22,11 @@ private:
 
 public:
 
-	Balloon(Game* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel, int myColor) :
+	Balloon(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel, int myColor) :
 		MobileObject(myGame, myTexture, myPos, myWidht, myHeight, myVel, myColor)
 	{};
 
-	Balloon(Game* game, Texture* myTexture, istream& juegoGuardado);
+	Balloon(GameState* game, Texture* myTexture, istream& juegoGuardado);
 
 	bool hit(const Rectangle&) override; // Cambia el estado de explotado en función de si colisiona con el rectángulo pasado o no.
 
