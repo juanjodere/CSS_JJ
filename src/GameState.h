@@ -1,10 +1,12 @@
 #pragma once
 
+#include <SDL3/SDL.h>
+
 #include <functional>
-#include <List>
-#include "Game.h" 
+#include <list>
 #include "rectangle.h"
 #include "vector2D.h"
+#include "texture.h"
 #include "GameObject.h"
 
 using namespace std;

@@ -5,7 +5,7 @@
 #include <memory>
 #include <stack>
 
-//#include "GameState.h"
+#include "GameState.h"
 
 /**
  * Máquina de estados del juego.

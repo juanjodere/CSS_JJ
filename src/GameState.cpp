@@ -1,4 +1,5 @@
 #include "GameState.h"
+#include "game.h" 
 
 GameObject* GameState::addObj(GameObject* object) {
 	auto it = gameObjects.end();

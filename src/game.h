@@ -14,12 +14,10 @@
 #include "FileFormatError.h"
 #include "SDLError.h"
 #include "FileNotFoundError.h"
-#include "texture.h"
 
 using namespace std;
 
 // Declaraciones anticipadas
-class GameStateMachine;
 class Texture;
 
 
@@ -53,7 +51,7 @@ public:
 	};
 	
 	// tamaño que tendrán los objetos en la pantalla:
-	const float BOW_WIDTH = 90;
+	/*const float BOW_WIDTH = 90;
 	const float BOW_HEIGHT = 90;
 	const float BALLOON_WIDTH = 90;
 	const float BALLOON_HEIGHT = 90;
@@ -62,20 +60,21 @@ public:
 	const float BUTTERFLY_WIDTH = 90;
 	const float BUTTERFLY_HEIGHT = 20;
 	const float BUTTERFLY_VEL = 0.25;
-
+    */
 
 	// Métodos heredados de GameStateMachine
 	/**/
 	// Constantes 
-	const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
-	const char* IMAGE_ROOT = "../assets/images/";
-	const char* LEVEL_ROOT = "../assets/levels/";
-	const char* SAVE_ROOT = "../assets/savedgames/";
 
 private:
 	SDL_Window* window;
 	SDL_Renderer* renderer;
 	std::array<Texture*, NUM_TEXTURES> textures;
+
+	string WINDOW_TITLE = "Bow & Arrow 1.0";
+	string IMAGE_ROOT = "../assets/images/";
+	string LEVEL_ROOT = "../assets/levels/";
+	string SAVE_ROOT = "../assets/savedgames/";
 
 	void render() const;
 	void update(float dt);
@@ -98,12 +97,20 @@ public:
 
 	SDL_Renderer* getRenderer() const;
 
+	string getIMGRoot() const;
+
+	string getLVLRoot() const;
+
+	string getSAVERoot() const;
+
 	void appExit();
 
+	using GameStateMachine::render;
+	using GameStateMachine::handleEvent;
+	using GameStateMachine::update;
 	using GameStateMachine::pushState;
-	using GameStateMachine::replaceState;
 	using GameStateMachine::popState;
-	
+	using GameStateMachine::replaceState;
 
 	// Ejecuta el bucle principal del juego.
 	void run();

@@ -60,12 +60,12 @@ void butterfly::manageMovement(float dt) {
 
 void butterfly::manageBorders(){
 
-	if (pos.getTopLeftCorner().getY() < 0 || pos.getTopLeftCorner().getY() + pos.getHeight() > getState()->getGame()->WINDOW_HEIGHT) {
+	if (pos.getTopLeftCorner().getY() < 0 || pos.getTopLeftCorner().getY() + pos.getHeight() > Game::WINDOW_HEIGHT) {
 
 		giveDirection(1, -1) ;
 
 	}
-	else if (pos.getTopLeftCorner().getX() < 0 || pos.getTopLeftCorner().getX() + pos.getWidth() < getState()->getGame()->WINDOW_WIDTH) {
+	else if (pos.getTopLeftCorner().getX() < 0 || pos.getTopLeftCorner().getX() + pos.getWidth() < Game::WINDOW_WIDTH) {
 
 		giveDirection(-1, 1);
 
@@ -128,7 +128,7 @@ void butterfly::Fall(float dt) {
 
 bool butterfly::manageDeleting() {
 
-	if (pos.getTopLeftCorner().getY() + pos.getHeight() >= getState()->getGame()->WINDOW_HEIGHT) return false;
+	if (pos.getTopLeftCorner().getY() + pos.getHeight() >= Game::WINDOW_HEIGHT) return false;
 	else return true;// Si sale de la pantalla.
 
 }

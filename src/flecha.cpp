@@ -10,7 +10,7 @@ bool flecha::update(float dt) {
 	MobileObject::update(dt);
 	float tip_width = pos.getWidth() / 4; // Colisión de la punta de la flecha.
 	getState()->checkCollison(Rectangle({tip_width * 3 + pos.getTopLeftCorner().getX(), pos.getTopLeftCorner().getY()}, tip_width, pos.getHeight())); // Envia rectángulo de la punta de flecha a ver si colisiona.
-	if (pos.getTopLeftCorner().getX() > getState()->getGame()->WINDOW_WIDTH) return false; // Si se sale de la
+	if (pos.getTopLeftCorner().getX() > Game::WINDOW_WIDTH) return false; // Si se sale de la
 	else if (pos.getTopLeftCorner().getX() < -pos.getWidth()) return false; // pantalla se elimina.
 	return true;
 

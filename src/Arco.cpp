@@ -15,7 +15,7 @@ void
 Arco::move(Vector2D<float> vel, float dir, int dt) {
 	if (pos.getTopLeftCorner().getY() < 0 && dir == -1)
 		dir = 0;
-	else if (pos.getTopLeftCorner().getY() + pos.getHeight() > getState()->getGame()->WINDOW_HEIGHT && dir == 1)
+	else if (pos.getTopLeftCorner().getY() + pos.getHeight() > Game::WINDOW_HEIGHT && dir == 1)
 		dir = 0;
 	else
 	pos.move(vel * dir * dt);

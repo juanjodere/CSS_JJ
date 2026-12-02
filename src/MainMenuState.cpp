@@ -30,9 +30,8 @@ void MainMenuState::handleEvent(const SDL_Event& event) {
 
 MainMenuState::MainMenuState(Game* game) : GameState(game){
 
-	float wW = game->WINDOW_WIDTH;
-	float wH = game->WINDOW_HEIGHT;
-
+	float wW = Game::WINDOW_WIDTH;
+	float wH = Game::WINDOW_HEIGHT;
     background = new ImageObject(this, game->getTexture(game->MENU_BACKGROUND), Point2D<float>{0, 0}, wW, wH);
 
 	Button* nuevaPart = new Button((this), game->getTexture(game->LBL_NUEVA_PART), Point2D<float>{wW/2 - wW/8, wH*2/5 - wW / 32}, wW / 4, wW / 16);

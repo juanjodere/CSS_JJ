@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GameState.h"
+#include "game.h"
 #include "SceneObject.h"
 
 using namespace std;

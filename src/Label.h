@@ -21,6 +21,8 @@ protected:
 
 	float height; // Alto del objeto.
 
+public:
+
 	Label(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, int anim = 0) :
 		GameObject(myGame),
 		texture(myTexture),
@@ -30,7 +32,6 @@ protected:
 		animIndex(anim)
 	{
 	};
-public:
 
 	GameState* getState();
 

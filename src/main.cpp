@@ -21,8 +21,8 @@ int main(int argc, char* argv[])
 	try {
 		Game* myGameApp = new Game(); // Crea.
 		MainMenuState* game = new MainMenuState(myGameApp);
-		(*myGameApp).pushState(game); // Lee un nivel.
-		(*myGameApp).run(); // Empieza el juego.
+		myGameApp->pushState(game); // Lee un nivel.
+		myGameApp->run(); // Empieza el juego.
 	}
 	catch (GameError error) {
 		

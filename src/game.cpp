@@ -14,6 +14,7 @@ constexpr const char* LEVEL_ROOT = "../assets/levels/";
 constexpr const char* SAVE_ROOT = "../assets/savedgames/";
 
 
+
 // Estructura para especificar las texturas que hay que
 // cargar y el tamaño de su matriz de frames
 struct TextureSpec
@@ -42,7 +43,7 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 // Guardan unidades de tiempo:
 uint64_t startTime; // Momento en el que se inicia un ciclo.
 uint64_t frameTime; // Tiempo que dura un frame.
-
+const char* Title = WINDOW_TITLE;
 
 // Construye el objeto Game e instancia un jugador.
 // Relanza excepciones si captura alguna.
@@ -53,7 +54,7 @@ Game::Game()
 	if (!SDL_Init(SDL_INIT_VIDEO))
 		throw new SDLError(); // Excepción
 
-	if (!SDL_CreateWindowAndRenderer(WINDOW_TITLE,
+	if (!SDL_CreateWindowAndRenderer(Title,
 	                                 WINDOW_WIDTH, WINDOW_HEIGHT,
 	                                 0, &window, &renderer))
 	throw new SDLError(); // Excepción
@@ -160,6 +161,18 @@ SDL_Window* Game::getWindow() const {
 SDL_Renderer* Game::getRenderer() const {
 
 	return renderer;
+}
+string Game::getLVLRoot() const {
+
+	return LEVEL_ROOT;
+}
+string Game::getIMGRoot() const {
+
+	return IMAGE_ROOT;
+}
+string Game::getSAVERoot() const {
+
+	return SAVE_ROOT;
 }
 void Game::appExit() {
 

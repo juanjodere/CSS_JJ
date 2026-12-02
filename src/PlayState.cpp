@@ -24,10 +24,11 @@ bool btf = false;
 
 
 PlayState::PlayState(Game* game)
-	: GameState(game)
+	: GameState(game),
+	numIniFlechas(5)
 {
-	float wW = game->WINDOW_WIDTH;
-	float wH = game->WINDOW_HEIGHT;
+	float wW = Game::WINDOW_WIDTH;
+	float wH = Game::WINDOW_HEIGHT;
 
 	Button* volver = new Button((this), game->getTexture(game->LBL_VOLVER_MENU), Point2D<float>{wW * 4 / 16 - wW / 8, wH * 9 / 10 - wW / 32}, wW / 4, wW / 16);
 	addObj(volver);
@@ -39,9 +40,10 @@ PlayState::PlayState(Game* game)
 
 	});
 	// Crear los objetos del juego
-	Jugador = new Arco(this, game->getTexture(game->BOW), { 0,250 }, game->BOW_WIDTH, game->BOW_HEIGHT, { 0, 0.5 });
+	Jugador = new Arco(this, game->getTexture(game->BOW), { 0,250 }, 90, 90, { 0, 0.5 });
 	addObj(Jugador);
 	addEventListener(Jugador);
+	//Jugador->setNumArrows(numIniFlechas);
 
 	for (int i = 0; i < numButterflies; ++i) {
 		Point2D<float> pos = { uniform_real_distribution<float>(100,100)(randomGenerator), uniform_real_distribution<float>(100, 100)(randomGenerator) };
@@ -61,7 +63,7 @@ void PlayState::update(int dt) {
 
 	ballTimeCount += dt; // Actualiza el tiempo para que se cree otro globo.
 	if (ballTimeCount >= baldelay) {
-		createBalloon(originBalloon);  // Si el tiempo ha pasado, crea un globo, y reinicia el tiempo.ç
+		createBalloon(originBalloon);  // Si el tiempo ha pasado, crea un globo, y reinicia el tiempo.
 
 
 		ballTimeCount = 0;
@@ -85,7 +87,7 @@ void PlayState::createButterfly(Point2D<float> origin) {
 	Vector2D<float> vel = { float(uniform_int_distribution<int>(-1, 0)(randomGenerator)) , float(uniform_int_distribution<int>(-1, 0)(randomGenerator)) };
 	if (vel.getX() == 0) vel = { 1, vel.getY() }; if (vel.getY() == 0) vel = { vel.getX(), 1 };
 
-	addObj(new butterfly(this, game->getTexture(game->BUTTERFLY), origin, game->BUTTERFLY_WIDTH, game->BUTTERFLY_HEIGHT, { game->BUTTERFLY_VEL * vel.getX(), game->BUTTERFLY_VEL * vel.getY() }, 0));
+	addObj(new butterfly(this, game->getTexture(game->BUTTERFLY), origin, 90, 20, { 0.25f * vel.getX(), 0.25f * vel.getY() }, 0));
 }
 // Crea una mariposa y la mete al array de objetos.
 void PlayState::initButterfly() {
@@ -106,12 +108,12 @@ void PlayState::createBalloon(Point2D<float> origin)
 	float posVar = uniform_real_distribution<float>(-100, 325)(randomGenerator);
 	Point2D<float> pos = { origin.getX() + posVar, origin.getY() };
 
-	addObj(new Balloon(this, game->getTexture(game->BALLOON), pos, game->BALLOON_WIDTH, game->BALLOON_HEIGHT, { 0, -speedVar }, color)); // Lo crea y mete al vector.
+	addObj(new Balloon(this, game->getTexture(game->BALLOON), pos, 90, 90, { 0, -speedVar }, color)); // Lo crea y mete al vector.
 }
 // Crea una flecha y la mete al vector de objetos..
 void PlayState::createArrow(Point2D<float> reltvOrigin, Point2D<float> bowPos) {
 	
-	addObj(new flecha(this, game->getTexture(game->ARROW), bowPos + reltvOrigin, game->ARROW_WIDTH, game->ARROW_HEIGHT, {1, 0}));
+	addObj(new flecha(this, game->getTexture(game->ARROW), bowPos + reltvOrigin, 90, 20, {1, 0}));
 
 }
 // Recibe el rectángulo de la punta de la flecha y comprueba si explota globos.
@@ -121,15 +123,15 @@ bool PlayState::checkCollison(const Rectangle& tip) {
 
 	auto it = sceneObjects.begin();
 	while (it != sceneObjects.end() && !enc) { // Cada globo comprueba si choca.
-		if (typeid(*it) == typeid(Balloon)) {
+		//if (typeid(*it) == typeid(Balloon)) {
 			if (!(*it)->hit(tip)) ++it;
 			else enc = true; // Si choca, deja de buscar.
-		}
-		else if (typeid(*it) == typeid(butterfly)) {
-			if (!(*it)->hit(tip)) ++it;
-			else enc = true; // Si choca, deja de buscar.
-		}
-		else ++it;
+		//}
+		//else if (typeid(*it) == typeid(butterfly)) {
+			//if (!(*it)->hit(tip)) ++it;
+			//else enc = true; // Si choca, deja de buscar.
+		//}
+		//else ++it;
 	}
 
 	return enc;
@@ -163,9 +165,9 @@ EventHandler* PlayState::addEventListener(EventHandler* object) {
 // Relanza excepciones en caso de capturar alguna.
 void PlayState::LoadLevel(const string& entrada) {
 	ifstream guardado;
-	guardado.open(game->LEVEL_ROOT + entrada); // Abre el archivo.
+	guardado.open(game->getLVLRoot() + entrada); // Abre el archivo.
 
-	if (!guardado.is_open()) throw FileNotFoundError(game->LEVEL_ROOT + entrada); // Excepción
+	if (!guardado.is_open()) throw FileNotFoundError(game->getLVLRoot() + entrada); // Excepción
 	else {
 		string clave = " ";
 		while (!guardado.fail()) { // Mientras siga abierto.
@@ -194,9 +196,9 @@ void PlayState::LoadLevel(const string& entrada) {
 }
 void PlayState::saveGame() {
 	ofstream juego;
-	juego.open(game->SAVE_ROOT + string("partidaGuardada.txt"), std::ofstream::out | std::ofstream::trunc);
+	juego.open(game->getSAVERoot() + string("partidaGuardada.txt"), std::ofstream::out | std::ofstream::trunc);
 
-	if (!juego.is_open()) throw FileNotFoundError(game->SAVE_ROOT + string("partidaGuardada.txt")); // Excepción
+	if (!juego.is_open()) throw FileNotFoundError(game->getSAVERoot() + string("partidaGuardada.txt")); // Excepción
 	else {
 
 		try {
@@ -210,7 +212,7 @@ void PlayState::saveGame() {
 			}
 		}
 		catch (GameError error) {
-			throw FileFormatError(game->SAVE_ROOT + string("partidaGuardada.txt"), 3);
+			throw FileFormatError(game->getSAVERoot() + string("partidaGuardada.txt"), 3);
 		}
 	}
 	juego.close(); // Cierra el archivo.
@@ -218,9 +220,9 @@ void PlayState::saveGame() {
 
 void PlayState::openGame() {
 	ifstream juego;
-	juego.open(game->SAVE_ROOT + string("partidaGuardada.txt")); // Abre el archivo.
+	juego.open(game->getSAVERoot() + string("partidaGuardada.txt")); // Abre el archivo.
 
-	if (!juego.is_open()) throw new FileNotFoundError(game->SAVE_ROOT + string("partidaGuardada.txt")); // Excepción
+	if (!juego.is_open()) throw new FileNotFoundError(game->getSAVERoot() + string("partidaGuardada.txt")); // Excepción
 	else {
 
 		/*try {

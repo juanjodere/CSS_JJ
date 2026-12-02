@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Label.h"
-#include "eventHandler.h" 
+#include "EventHandler.h" 
 
 using Callback = function<void(Game* game)>;
 
