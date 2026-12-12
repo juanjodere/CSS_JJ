@@ -1,5 +1,10 @@
 #include "Button.h"
 
+Button::~Button() {
+
+	cb = nullptr;
+
+}
 
 void Button::connect(Callback callback){
 	cb = callback;

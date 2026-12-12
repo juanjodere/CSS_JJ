@@ -41,7 +41,7 @@ public:
 		MobileObject(myGame, myTexture, myPos, myWidht, myHeight, myVel, anim)
 	{};
 
-	butterfly(GameState * game, Texture * myTexture, istream & juegoGuardado);
+	butterfly(GameState* game, Texture * myTexture, istream & juegoGuardado);
 
 	bool update(float dt) override;
 

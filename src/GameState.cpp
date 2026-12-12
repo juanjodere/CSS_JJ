@@ -13,7 +13,25 @@ EventHandler* GameState::addEventListener(EventHandler* listener) {
 
 	return listener;
 }
+
 Game* GameState::getGame() const {
 	
 	return game;
+}
+
+GameState::~GameState() {
+
+	auto it = gameObjects.begin();
+	auto del = it;
+
+	while (it != gameObjects.end()) {
+
+		delete* del;
+
+		it = gameObjects.erase(it);
+
+		del = it;
+
+	}
+	game = nullptr;
 }

@@ -20,6 +20,9 @@ private:
 	// Guarda el tiempo actual de la animación de destrucción.
 	float ciclAnimAct = CICLES_BETWEEN_FRAMES;
 
+	// Los puntos que da romper cada globo.
+	int pointsGiven = 20;
+
 public:
 
 	Balloon(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel, int myColor) :

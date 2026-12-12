@@ -37,7 +37,8 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	{"puntuacion.png",1,1},
 	{"salir.png",1,1},
 	{"volverAlMenu.png",1,1},
-	{"menuBackground.png",1,1}
+	{"menuBackground.png",1,1},
+	{ "rewards.png", 10, 8}
 };
 
 // Guardan unidades de tiempo:

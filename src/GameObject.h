@@ -16,7 +16,8 @@ protected:
 
 	GameObject(GameState* myGame) :
 		gameState(myGame)
-	{};
+	{
+	};
 	
 public:
 

@@ -28,7 +28,9 @@ public:
 	Arco(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel) :
 		SceneObject(myGame, myTexture, myPos, myWidht, myHeight),
 		vel(myVel)
-	{};
+	{
+		frameIndex = descargado;
+	};
 
 	void move(Vector2D<float> vel, float dir, int dt); // Realiza el movimiento del objeto cambiando la posición del rect pos en función de la velocidad, dirección y deltaTime.
 
@@ -36,6 +38,8 @@ public:
 
 	bool update(float dt) override; // Cambia el estado (pos) en función de la dirección de movimiento (dir).
 	
+	void giveMoreArrows(int arr);
+
 	void setNumArrows(int na); // Cambia el número de flechas disponibles. Se llama al cargar un nivel desde un archivo.
 
 	float getX();

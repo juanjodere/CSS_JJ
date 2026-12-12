@@ -6,7 +6,7 @@
 #pragma once 
 #include "GameObject.h"
 #include "PlayState.h"
- 
+
 class PlayState;
 
 class SceneObject: public GameObject
@@ -27,8 +27,8 @@ protected:
 
 	SceneObject(GameState* myGame, Texture* myTexture, istream& juegoGuardado);
 
-	SceneObject(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, int anim = 0) :
-		GameObject((myGame)),
+	SceneObject(GameState* myPlay, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, int anim = 0) :
+		GameObject(myPlay), // &static_cast<GameState>(*myPlay)
 		text(myTexture),
 		width(myWidht),
 		height(myHeight),
@@ -37,6 +37,7 @@ protected:
 	{
 	};
 
+	PlayState* getState();
 
 public:
 
@@ -49,7 +50,5 @@ public:
 	virtual bool hit(const Rectangle&); // Devuelve true si hay colisión con el rectángulo pasado como parámetro.
 
 	virtual void saveObj(ostream&);
-
-	PlayState* getState() ;
 
 };

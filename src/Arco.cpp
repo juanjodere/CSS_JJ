@@ -1,5 +1,7 @@
-
+ 
 #include "Arco.h"
+
+#include "PauseState.h"
 
 // Mueve el rectángulo pos del arco en función de la velocidad, la dirección, y el tiempo desde el último movimiento.
 bool
@@ -43,13 +45,17 @@ Arco::handleEvent(const SDL_Event& event) {
 			// Dispara
 			if (!descargado) {
 				descargado = true;
+				frameIndex = descargado;
 				getState()->createArrow({2, 39}, pos.getTopLeftCorner());
 				numFlechas--;
 			}
 		}
 		else if ( (keys[SDL_SCANCODE_D] || keys[SDL_SCANCODE_RIGHT]) && numFlechas > 0) { // Si quedan flechas, y der o D.
 			// Recarga
-			if (descargado) descargado = false;
+			if (descargado) { descargado = false; frameIndex = descargado; }
+		}
+		else if (keys[SDL_SCANCODE_ESCAPE]) {
+			gameState->getGame()->pushState(new PauseState(gameState->getGame()));
 		}
 	}
 	else dir = 0;
@@ -69,9 +75,12 @@ Arco::handleEvent(const SDL_Event& event) {
 	}
 }
 
-
 void Arco::setNumArrows(int na) {
 	numFlechas = na;
+}
+
+void Arco::giveMoreArrows(int arr) {
+	numFlechas += arr;
 }
 
 float Arco::getX() {
@@ -85,4 +94,3 @@ float Arco::getY() {
 void Arco::setPos(float x, float y) {
 	pos = Rectangle({x, y}, width, height);
 }
-

@@ -21,10 +21,9 @@ public:
 		vel(myVel)
 	{};
 
-
 	MobileObject(GameState* game, Texture* myTexture, istream &juegoGuardado);
 	
-	bool update(float dt) override; // Realiza un desplazamiento (cambiando pos) en función de la velocidad y el deltaTime.
+	virtual bool update(float dt) override; // Realiza un desplazamiento (cambiando pos) en función de la velocidad y el deltaTime.
 
 	virtual void saveObj(ostream&);
 };

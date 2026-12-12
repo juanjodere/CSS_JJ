@@ -1,10 +1,12 @@
 
 #include "PlayState.h"
+#include "EndState.h"
 #include "Arco.h"
 #include "butterfly.h"
 #include "flecha.h"
 #include "Balloon.h"
 #include "Button.h"
+#include "Reward.h"
 #include <random>
 
 //Random Generator
@@ -17,48 +19,75 @@ Point2D<float>  relativeOriginArrow(0, 4);
 // Almacena los milisegundos que pasan entre la aparición de un globo y el siguiente.
 int ballTimeCount = 0;
 
-int numButterflies = 0;
-
 bool partidaCargada = false;
 bool btf = false;
 
 
-PlayState::PlayState(Game* game)
-	: GameState(game),
-	numIniFlechas(5)
-{
+PlayState::PlayState(Game* game, int nivel, int puntos) : GameState(game), numIniFlechas(5), numButterflies(5), Nivel(nivel), points(puntos), endGame(false) {
+
 	float wW = Game::WINDOW_WIDTH;
 	float wH = Game::WINDOW_HEIGHT;
 
-	Button* volver = new Button((this), game->getTexture(game->LBL_VOLVER_MENU), Point2D<float>{wW * 4 / 16 - wW / 8, wH * 9 / 10 - wW / 32}, wW / 4, wW / 16);
-	addObj(volver);
-	addEventListener(volver);
-
-	volver->connect([this](Game* game) {
-
-		game->popState();
-
-	});
 	// Crear los objetos del juego
 	Jugador = new Arco(this, game->getTexture(game->BOW), { 0,250 }, 90, 90, { 0, 0.5 });
 	addObj(Jugador);
 	addEventListener(Jugador);
-	//Jugador->setNumArrows(numIniFlechas);
+	Jugador->setNumArrows(numIniFlechas);
 
 	for (int i = 0; i < numButterflies; ++i) {
 		Point2D<float> pos = { uniform_real_distribution<float>(100,100)(randomGenerator), uniform_real_distribution<float>(100, 100)(randomGenerator) };
 		createButterfly(pos);
 	}
+
+}
+
+void PlayState::ArrowDied() {if (++numFlechasMuertas == numIniFlechas) endGame = true; }
+
+void PlayState::OnBalloonPopped(const Rectangle& pos, int pts) {
+	// Sumar puntos.
+	points += pts;
+
+	// Probabilidad spawnear item.
+	int prob = 100;
+	int num = uniform_int_distribution<int>(0, 100)(randomGenerator);
+	if (num <= prob) {
+		int type = uniform_int_distribution<int>(0, 2)(randomGenerator);
+		// Spawnear item
+		createReward(pos, type);
+
+	}
+
+}
+
+void PlayState::GoToNextLevel() {
+
+	game->pushState(new PlayState(game, Nivel + 1, points));
+
+}
+
+void PlayState::OnAddingArrows(int ar) {
+	numIniFlechas += ar;
+	Jugador->giveMoreArrows(ar);
 }
 
 void PlayState::update(int dt) {
 
 	for (auto it = sceneObjects.begin(); it != sceneObjects.end(); ++it) { // Los globos realizan sus cambios de estado.
+		
 		bool active = (*it)->update(dt);
 		if (!active) { // Si debe borrar un globo, lo borra.
-			//cout << "borra";
 			it = sceneObjects.erase(it);
+
+			if (endGame) {
+
+				game->pushState(new EndState(game, Nivel, points));
+
+			}
+
+			if (it == sceneObjects.end()) it--;
+
 		}
+
 	}
 
 	ballTimeCount += dt; // Actualiza el tiempo para que se cree otro globo.
@@ -69,28 +98,49 @@ void PlayState::update(int dt) {
 		ballTimeCount = 0;
 	}
 }
+
 void PlayState::render() const {
 	
 	for (auto it = sceneObjects.begin(); it != sceneObjects.end(); ++it) {
 		(*it)->render();
 	}
+
 }
+
 void PlayState::handleEvent(const SDL_Event& event) {
 
 	for (auto it = eventHandlers.begin(); it != eventHandlers.end(); ++it) {
 		(*it)->handleEvent(event);
 	}
+
 }
 
 // Crea una mariposa y la mete al array de objetos.
 void PlayState::createButterfly(Point2D<float> origin) {
 	Vector2D<float> vel = { float(uniform_int_distribution<int>(-1, 0)(randomGenerator)) , float(uniform_int_distribution<int>(-1, 0)(randomGenerator)) };
-	if (vel.getX() == 0) vel = { 1, vel.getY() }; if (vel.getY() == 0) vel = { vel.getX(), 1 };
+	if (vel.getX() == 0)
+		vel = { 1, vel.getY() };
+	if (vel.getY() == 0)
+		vel = { vel.getX(), 1 };
 
 	addObj(new butterfly(this, game->getTexture(game->BUTTERFLY), origin, 90, 20, { 0.25f * vel.getX(), 0.25f * vel.getY() }, 0));
 }
+
+// Crea una recompensa en posy con el tipo en función del número recibido en type.
+void PlayState::createReward(const Rectangle& pos, int type) {
+
+	Type a;
+	if (type == 1) a = L;
+	else a = E;
+
+	addObj(new Reward(this, game->getTexture(game->REWARD), { pos.getTopLeftCorner().getX() + ( pos.getWidth() / 2 ), pos.getTopLeftCorner().getY() + pos.getHeight()},
+		53.75, 29.75, a)); // Lo crea y mete al vector.
+
+}
+
 // Crea una mariposa y la mete al array de objetos.
 void PlayState::initButterfly() {
+
 	if (!btf) {
 		for (int i = 0; i < numButterflies; ++i) {
 			Point2D<float> pos = { uniform_real_distribution<float>(100,700)(randomGenerator), uniform_real_distribution<float>(100, 500)(randomGenerator) };
@@ -98,6 +148,7 @@ void PlayState::initButterfly() {
 		}
 		btf = true;
 	}
+
 }
 
 // Crea un globo, con coordenada en x, color y velocidad aleatoria.
@@ -110,12 +161,14 @@ void PlayState::createBalloon(Point2D<float> origin)
 
 	addObj(new Balloon(this, game->getTexture(game->BALLOON), pos, 90, 90, { 0, -speedVar }, color)); // Lo crea y mete al vector.
 }
+
 // Crea una flecha y la mete al vector de objetos..
 void PlayState::createArrow(Point2D<float> reltvOrigin, Point2D<float> bowPos) {
 	
 	addObj(new flecha(this, game->getTexture(game->ARROW), bowPos + reltvOrigin, 90, 20, {1, 0}));
 
 }
+
 // Recibe el rectángulo de la punta de la flecha y comprueba si explota globos.
 bool PlayState::checkCollison(const Rectangle& tip) {
 	int i = 0;
@@ -136,6 +189,7 @@ bool PlayState::checkCollison(const Rectangle& tip) {
 
 	return enc;
 }
+
 // Recibe el rectángulo de la punta de la flecha y comprueba si explota globos.
 int PlayState::getPoints() {
 
@@ -152,14 +206,13 @@ GameObject* PlayState::addObj(GameObject* object) {
 	GameState::addObj(object);
 	auto it = sceneObjects.end();
 	sceneObjects.insert(it, static_cast<SceneObject*>(object));
-	//out << sceneObjects.size() << " ";
 	return object;
 }
+
 EventHandler* PlayState::addEventListener(EventHandler* object) {
 	GameState::addEventListener(object);
 	return object;
 }
-
 
 // Cambia variables del game y otros elementos en base a un archivo en la carpeta LEVEL_ROOT.
 // Relanza excepciones en caso de capturar alguna.
@@ -194,6 +247,7 @@ void PlayState::LoadLevel(const string& entrada) {
 
 	guardado.close(); // Cierra el archivo.
 }
+
 void PlayState::saveGame() {
 	ofstream juego;
 	juego.open(game->getSAVERoot() + string("partidaGuardada.txt"), std::ofstream::out | std::ofstream::trunc);

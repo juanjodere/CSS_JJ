@@ -13,6 +13,8 @@ private:
 
 public:
 
+	~Button();
+
 	Button(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight) :
 		Label(myGame, myTexture, myPos, myWidht, myHeight)
 	{};

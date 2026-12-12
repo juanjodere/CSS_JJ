@@ -47,24 +47,9 @@ public:
 		LBL_SALIR,
 		LBL_VOLVER_MENU,
 		MENU_BACKGROUND,
+		REWARD,
 		NUM_TEXTURES
 	};
-	
-	// tamaño que tendrán los objetos en la pantalla:
-	/*const float BOW_WIDTH = 90;
-	const float BOW_HEIGHT = 90;
-	const float BALLOON_WIDTH = 90;
-	const float BALLOON_HEIGHT = 90;
-	const float ARROW_WIDTH = 90;
-	const float ARROW_HEIGHT = 20;
-	const float BUTTERFLY_WIDTH = 90;
-	const float BUTTERFLY_HEIGHT = 20;
-	const float BUTTERFLY_VEL = 0.25;
-    */
-
-	// Métodos heredados de GameStateMachine
-	/**/
-	// Constantes 
 
 private:
 	SDL_Window* window;

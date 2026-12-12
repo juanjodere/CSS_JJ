@@ -14,17 +14,21 @@
 string lvl1 = "1.txt";
 string lvl2 = "2.txt";
 
+Game* myGameApp = nullptr;
+
 // Crea un objeto Game, carga un nivel, y maneja las excepciones que capture.
 // Si captura una, muestra un mensaje al usuario, y espera a que responda para cerrar el programa.
 int main(int argc, char* argv[])
 {
 	try {
-		Game* myGameApp = new Game(); // Crea.
+		myGameApp = new Game(); // Crea.
 		MainMenuState* game = new MainMenuState(myGameApp);
 		myGameApp->pushState(game); // Lee un nivel.
 		myGameApp->run(); // Empieza el juego.
 	}
 	catch (GameError error) {
+
+		delete myGameApp;
 		
 		cout << error.what() << endl;
 
@@ -32,5 +36,8 @@ int main(int argc, char* argv[])
 
 		return 1;
 	}
+
+	delete myGameApp;
+
 	return 0;
 }

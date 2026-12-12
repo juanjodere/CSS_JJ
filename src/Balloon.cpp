@@ -40,13 +40,16 @@ Balloon::popBalloon() {
 // Si está destruido, pero aún no han pasado los ciclos adecuados, suma uno al contador de ciclos.
 bool 
 Balloon::update(float dt) {
-	bool borra = false;
 	if (explotado) { // Si le ha dado la flecha.
+
+		bool borra = false;
+
 		if (ciclAnimAct >= CICLES_BETWEEN_FRAMES) { // Si han pasado los ciclos adecuados
 			borra = popBalloon(); // Cambia frame.
 			ciclAnimAct = 0; // Reinicia temp.
 		}
 		else ciclAnimAct += dt;
+
 		return !borra;
 	}
 	else {
@@ -57,8 +60,10 @@ Balloon::update(float dt) {
 
 // Devuelve true si ha colisionado con tip (punta de la flecha).
 bool Balloon::hit(const Rectangle& tip) {
-	if (!explotado)
+	if (!explotado) {
 		explotado = MobileObject::hit(tip); // explotado es true si tip interseca con pos.
+		if (explotado) { getState()->OnBalloonPopped(pos, pointsGiven); }
+	}
 	return explotado;
 }
 

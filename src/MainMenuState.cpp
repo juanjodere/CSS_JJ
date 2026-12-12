@@ -1,31 +1,35 @@
 #include "MainMenuState.h"
-
+#include "Button.h"
 #include "PlayState.h"
 
+
+MainMenuState::~MainMenuState() {
+
+}
 
 void MainMenuState::update(int dt) {
 
 	for (auto it = gameObjects.begin(); it != gameObjects.end(); ++it) { // Los globos realizan sus cambios de estado.
 		bool active = (*it)->update(dt);
 		if (!active) { // Si debe borrar un globo, lo borra.
-			//cout << "borra";
 			it = gameObjects.erase(it);
 		}
 	}
 }
 void MainMenuState::render() const {
 
-	background->render();
-
 	for (auto it = gameObjects.begin(); it != gameObjects.end(); ++it) {
 		(*it)->render();
 	}
+
 }
+
 void MainMenuState::handleEvent(const SDL_Event& event) {
 
 	for (auto it = eventHandlers.begin(); it != eventHandlers.end(); ++it) {
 		(*it)->handleEvent(event);
 	}
+
 }
 
 MainMenuState::MainMenuState(Game* game) : GameState(game){
@@ -33,6 +37,7 @@ MainMenuState::MainMenuState(Game* game) : GameState(game){
 	float wW = Game::WINDOW_WIDTH;
 	float wH = Game::WINDOW_HEIGHT;
     background = new ImageObject(this, game->getTexture(game->MENU_BACKGROUND), Point2D<float>{0, 0}, wW, wH);
+	addObj(background);
 
 	Button* nuevaPart = new Button((this), game->getTexture(game->LBL_NUEVA_PART), Point2D<float>{wW/2 - wW/8, wH*2/5 - wW / 32}, wW / 4, wW / 16);
 	addObj(nuevaPart);

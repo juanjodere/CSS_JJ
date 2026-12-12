@@ -29,9 +29,11 @@ protected:
 
 	GameState(Game* game) : game(game) {};
 
+	bool isGOinEH(GameObject* obj);
+
 public:
 
-	~GameState() { game = nullptr; };
+	~GameState();
 
 	virtual void update(int dt) = 0;
 

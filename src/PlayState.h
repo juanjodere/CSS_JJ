@@ -22,6 +22,10 @@ private:
 
 	Arco* Jugador;
 
+	int numFlechasMuertas = 0;
+
+	int numButterflies;
+
 	int numIniFlechas;
 	
 	int baldelay;
@@ -29,6 +33,8 @@ private:
 	int points;
 
 	int Nivel;
+
+	bool endGame;
 
 	void createBalloon(Point2D<float> origin);
 
@@ -38,7 +44,7 @@ private:
 
 public:
 
-	PlayState(Game* game);
+	PlayState(Game* game, int nivel = 1, int puntos = 0);
 
 	void update(int dt) override;
 
@@ -46,7 +52,13 @@ public:
 
 	void handleEvent(const SDL_Event& event) override;
 
+	void OnBalloonPopped(const Rectangle& pos, int pts);
 
+	void OnAddingArrows(int ar);
+
+	void GoToNextLevel();
+
+	void ArrowDied();
 
 	GameObject* addObj(GameObject* object) override;
 
@@ -55,6 +67,8 @@ public:
 	// bool checkCollision(const Rectangle& rect);
 	void createArrow(Point2D<float> reltvOrigin, Point2D<float> bowPos);
 
+	void createReward(const Rectangle& pos, int type);
+
 	// Comprueba si el rectángulo recibido, que es el de la punta de la flecha, colisiona con algún globo.
 	// Devuelve true si es el caso.
 	bool checkCollison(const Rectangle&);
@@ -62,8 +76,6 @@ public:
 	int getPoints();
 	
 	void setPoints(int pts);
-
-
 
 	// Carga el archivo de un nivel.
 	void LoadLevel(const string& entrada);

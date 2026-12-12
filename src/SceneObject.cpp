@@ -5,6 +5,9 @@
 
 #include "SceneObject.h"
 
+PlayState* SceneObject::getState() {
+	return static_cast<PlayState*>(gameState);
+}
 
 SceneObject::SceneObject(GameState* game, Texture* myTexture, istream& juego): GameObject(game), text(myTexture) {
 	
@@ -68,11 +71,8 @@ void SceneObject::render() const {
 bool SceneObject::hit(const Rectangle& collisioner) {
 	return pos.hasIntersection(collisioner);
 }
+
 void SceneObject::saveObj(ostream& archivo) {
 	archivo << " " << pos.getTopLeftCorner().getX() << " " << pos.getTopLeftCorner().getY();
 	archivo << " " << width << " " << height << " ";
-}
-
-PlayState* SceneObject::getState() {
-	return static_cast<PlayState*>(gameState);
 }
