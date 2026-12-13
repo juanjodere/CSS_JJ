@@ -18,6 +18,10 @@ bool Button::update(float dt) {
 	return true;
 };
 
+void Button::destroyThis() {
+	delete this;
+}
+
 void Button::handleEvent(const SDL_Event& event) {
 
 	if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) { // Comprueba ratón y tiene flechas.

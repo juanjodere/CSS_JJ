@@ -5,6 +5,12 @@
 
 #include "SceneObject.h"
 
+SceneObject::~SceneObject() {
+	text = nullptr;
+
+	getState()->removeObject(punt);
+};
+
 PlayState* SceneObject::getState() {
 	return static_cast<PlayState*>(gameState);
 }
@@ -72,7 +78,15 @@ bool SceneObject::hit(const Rectangle& collisioner) {
 	return pos.hasIntersection(collisioner);
 }
 
+void SceneObject::destroyThis() {
+	delete this;
+}
+
 void SceneObject::saveObj(ostream& archivo) {
 	archivo << " " << pos.getTopLeftCorner().getX() << " " << pos.getTopLeftCorner().getY();
 	archivo << " " << width << " " << height << " ";
+}
+
+void SceneObject::SetListIterator(list<SceneObject*>::iterator a) {
+	punt = a;
 }

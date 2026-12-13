@@ -37,15 +37,19 @@ private:
 
 public:
 
+	~butterfly();
+
 	butterfly(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel, int anim = 0) :
 		MobileObject(myGame, myTexture, myPos, myWidht, myHeight, myVel, anim)
 	{};
 
 	butterfly(GameState* game, Texture * myTexture, istream & juegoGuardado);
 
+	virtual void destroyThis() override;
+
 	bool update(float dt) override;
 
-	bool hit(const Rectangle&) override;
+	virtual bool hit(const Rectangle&) override;
 
 	void saveObj(ostream& archivo); // Cambia los frames del globo. Se usa en el update.
 

@@ -25,13 +25,17 @@ private:
 
 public:
 
+	~Balloon();
+
 	Balloon(GameState* myGame, Texture* myTexture, Point2D<float> myPos, float myWidht, float myHeight, Vector2D<float> myVel, int myColor) :
 		MobileObject(myGame, myTexture, myPos, myWidht, myHeight, myVel, myColor)
 	{};
 
 	Balloon(GameState* game, Texture* myTexture, istream& juegoGuardado);
 
-	bool hit(const Rectangle&) override; // Cambia el estado de explotado en función de si colisiona con el rectángulo pasado o no.
+	virtual void destroyThis() override;
+
+	virtual bool hit(const Rectangle&) override; // Cambia el estado de explotado en función de si colisiona con el rectángulo pasado o no.
 
 	bool update(float dt) override; // Actualiza el estado del globo, en función de si está explotado o no.
 

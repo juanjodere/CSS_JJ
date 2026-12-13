@@ -21,17 +21,13 @@ Game* GameState::getGame() const {
 
 GameState::~GameState() {
 
-	auto it = gameObjects.begin();
-	auto del = it;
+	int i = 0;
 
-	while (it != gameObjects.end()) {
+	for (auto it = gameObjects.begin(); it != gameObjects.end(); ++it) {
 
-		delete* del;
-
-		it = gameObjects.erase(it);
-
-		del = it;
+		(*it)->destroyThis();
 
 	}
+
 	game = nullptr;
 }

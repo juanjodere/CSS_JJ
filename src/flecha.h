@@ -18,6 +18,7 @@ public:
 
 	flecha(GameState* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado) { };
 	
+	virtual void destroyThis() override;
 
 	bool update(float dt) override; // Actualiza el estado de la flecha (pos) y devuelve false si se tiene que eliminar.
 

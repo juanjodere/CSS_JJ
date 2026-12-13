@@ -33,6 +33,10 @@ public:
 	{
 	};
 
+	~Label();
+
+	virtual void destroyThis() override;
+
 	GameState* getState();
 
 };

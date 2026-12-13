@@ -61,10 +61,11 @@ public:
 	void ArrowDied();
 
 	GameObject* addObj(GameObject* object) override;
-
+	
+	void removeObject(list<SceneObject*>::iterator punt);
+	
 	EventHandler* addEventListener(EventHandler* listener);
-	// Comprueba si hay algún objeto colocado en ese rectángulo
-	// bool checkCollision(const Rectangle& rect);
+
 	void createArrow(Point2D<float> reltvOrigin, Point2D<float> bowPos);
 
 	void createReward(const Rectangle& pos, int type);

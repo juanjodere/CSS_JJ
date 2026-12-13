@@ -94,3 +94,10 @@ float Arco::getY() {
 void Arco::setPos(float x, float y) {
 	pos = Rectangle({x, y}, width, height);
 }
+
+void Arco::destroyThis() {
+	delete this;
+}
+
+Arco::~Arco() {
+}

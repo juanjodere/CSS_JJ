@@ -112,6 +112,10 @@ void butterfly::manageColumns() {
 	else frameIndex = 0; // Si se ha acabado, reinicia la animación.
 }
 
+void butterfly::destroyThis() {
+	delete this;
+}
+
 bool butterfly::manageFalling(float dt) {
 
 	Fall(dt);
@@ -146,4 +150,9 @@ void butterfly::saveObj(ostream& archivo) {
 	archivo << "M";
 	MobileObject::saveObj(archivo);
 	archivo << " " << SceneObject::animIndex << "\n";
+}
+
+
+butterfly::~butterfly() {
+	
 }

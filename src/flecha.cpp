@@ -6,8 +6,8 @@
 // Si ha salido de la ventana, devuelve false para que el Game lo destruya.
 bool flecha::update(float dt) {
 	MobileObject::update(dt);
-	float tip_width = pos.getWidth() / 4; // Colisión de la punta de la flecha.
-	getState()->checkCollison(Rectangle({tip_width * 3 + pos.getTopLeftCorner().getX(), pos.getTopLeftCorner().getY()}, tip_width, pos.getHeight())); // Envia rectángulo de la punta de flecha a ver si colisiona.
+	float tip_width = width / 2; // Colisión de la punta de la flecha.
+	getState()->checkCollison(Rectangle({tip_width + pos.getTopLeftCorner().getX(), pos.getTopLeftCorner().getY()}, tip_width, pos.getHeight())); // Envia rectángulo de la punta de flecha a ver si colisiona.
 	if (pos.getTopLeftCorner().getX() > Game::WINDOW_WIDTH) {
 		getState()->ArrowDied();
 		return false; // Si se sale de la pantalla se elimina.
@@ -18,6 +18,10 @@ bool flecha::update(float dt) {
 	}
 	return true;
 
+}
+
+void flecha::destroyThis() {
+	delete this;
 }
 
 void flecha::saveObj(ostream& archivo) {

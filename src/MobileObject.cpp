@@ -36,6 +36,10 @@ bool MobileObject::update(float dt) {
 	return true; // Devuelve si sigue existiendo el objeto.
 }
 
+void MobileObject::destroyThis() {
+	delete this;
+}
+
 void MobileObject::saveObj(ostream& archivo) {
 	SceneObject::saveObj(archivo);
 	archivo << " " << vel.getX() << " " << vel.getY() << "";

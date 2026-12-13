@@ -6,11 +6,16 @@
 #pragma once 
 #include "GameObject.h"
 #include "PlayState.h"
+#include <list>
 
 class PlayState;
 
 class SceneObject: public GameObject
 {
+private:
+
+	list<SceneObject*>::iterator punt;
+
 protected:
 
 	Texture* text; // Puntero a la textura que se usará en el renderizado.
@@ -41,14 +46,16 @@ protected:
 
 public:
 
-	~SceneObject() {
-		text = nullptr;
-	};
+	~SceneObject();
+
+	virtual void destroyThis() override;
 
 	void render() const override; // Renderiza un objeto en función de su rectángulo pos, con la textura text.
 
 	virtual bool hit(const Rectangle&); // Devuelve true si hay colisión con el rectángulo pasado como parámetro.
 
 	virtual void saveObj(ostream&);
+
+	void SetListIterator(list<SceneObject*>::iterator a);
 
 };

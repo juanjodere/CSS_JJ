@@ -28,5 +28,7 @@ public:
 	virtual bool update(float dt) = 0; // Actualiza el estado del objeto en función de su lógica.
 
 	virtual void render() const = 0; // Se encarga de redibujar el objeto en función de sus atributos actualizados con update.
+
+	virtual void destroyThis() = 0; // Se encargadrá de llamar al destructor.
 };
 

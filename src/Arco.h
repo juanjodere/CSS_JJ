@@ -32,9 +32,13 @@ public:
 		frameIndex = descargado;
 	};
 
+	~Arco();
+
 	void move(Vector2D<float> vel, float dir, int dt); // Realiza el movimiento del objeto cambiando la posición del rect pos en función de la velocidad, dirección y deltaTime.
 
 	void handleEvent(const SDL_Event& event) override; // Maneja el input del jugador y cambia su estado (dir) en función de él.
+
+	virtual void destroyThis() override;
 
 	bool update(float dt) override; // Cambia el estado (pos) en función de la dirección de movimiento (dir).
 	

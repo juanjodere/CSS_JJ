@@ -36,6 +36,9 @@ public:
 	~ImageObject() {
 		text = nullptr;
 	};
+
+	virtual void destroyThis() override;
+
 	bool update(float dt) override;
 
 	void render() const override; // Renderiza un objeto en función de su rectángulo pos, con la textura text.

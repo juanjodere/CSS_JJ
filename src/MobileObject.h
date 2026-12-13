@@ -22,6 +22,8 @@ public:
 	{};
 
 	MobileObject(GameState* game, Texture* myTexture, istream &juegoGuardado);
+
+	virtual void destroyThis() override;
 	
 	virtual bool update(float dt) override; // Realiza un desplazamiento (cambiando pos) en función de la velocidad y el deltaTime.
 

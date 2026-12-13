@@ -3,7 +3,7 @@
 bool Reward::update(float dt) {
 	MobileObject::update(dt);
 
-	if (pos.getTopLeftCorner().getY() >= Game::WINDOW_HEIGHT || destroy) {
+	if (pos.getTopLeftCorner().getY() >= Game::WINDOW_HEIGHT) {
 		return false;
 	}
 
@@ -19,11 +19,17 @@ bool Reward::update(float dt) {
 	}
 	else ciclAnimAct += dt;
 
-	return true;
+	return destroy;
+}
+
+void Reward::destroyThis() {
+	delete this;
 }
 
 bool Reward::hit(const Rectangle& tip) {
-	if (destroy = MobileObject::hit(tip)) {
+	if (MobileObject::hit(tip)) {
+
+		destroy = true;
 
 		if (action == L) {
 

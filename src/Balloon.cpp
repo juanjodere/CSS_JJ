@@ -67,8 +67,16 @@ bool Balloon::hit(const Rectangle& tip) {
 	return explotado;
 }
 
+void Balloon::destroyThis() {
+	delete this;
+}
+
 void Balloon::saveObj(ostream& archivo) {
 	archivo << "B";
 	MobileObject::saveObj(archivo);
 	archivo << " " << SceneObject::animIndex << " " << explotado << "\n";
+}
+
+Balloon::~Balloon() {
+
 }

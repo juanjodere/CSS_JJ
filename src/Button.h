@@ -21,6 +21,8 @@ public:
 
 	void connect(Callback);
 
+	virtual void destroyThis() override; // Se encargadrá de llamar al destructor.
+
 	bool update(float dt) override; 
 	
 	void render() const override; // Renderiza un objeto en función de su rectángulo pos, con la textura text.

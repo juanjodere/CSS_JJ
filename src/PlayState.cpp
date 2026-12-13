@@ -22,7 +22,6 @@ int ballTimeCount = 0;
 bool partidaCargada = false;
 bool btf = false;
 
-
 PlayState::PlayState(Game* game, int nivel, int puntos) : GameState(game), numIniFlechas(5), numButterflies(5), Nivel(nivel), points(puntos), endGame(false) {
 
 	float wW = Game::WINDOW_WIDTH;
@@ -51,7 +50,7 @@ void PlayState::OnBalloonPopped(const Rectangle& pos, int pts) {
 	int prob = 100;
 	int num = uniform_int_distribution<int>(0, 100)(randomGenerator);
 	if (num <= prob) {
-		int type = uniform_int_distribution<int>(0, 2)(randomGenerator);
+		int type = uniform_int_distribution<int>(0, 1)(randomGenerator);
 		// Spawnear item
 		createReward(pos, type);
 
@@ -165,7 +164,7 @@ void PlayState::createBalloon(Point2D<float> origin)
 // Crea una flecha y la mete al vector de objetos..
 void PlayState::createArrow(Point2D<float> reltvOrigin, Point2D<float> bowPos) {
 	
-	addObj(new flecha(this, game->getTexture(game->ARROW), bowPos + reltvOrigin, 90, 20, {1, 0}));
+	addObj(new flecha(this, game->getTexture(game->ARROW), bowPos + reltvOrigin, 90, 20, {0.75, 0}));
 
 }
 
@@ -176,15 +175,10 @@ bool PlayState::checkCollison(const Rectangle& tip) {
 
 	auto it = sceneObjects.begin();
 	while (it != sceneObjects.end() && !enc) { // Cada globo comprueba si choca.
-		//if (typeid(*it) == typeid(Balloon)) {
-			if (!(*it)->hit(tip)) ++it;
-			else enc = true; // Si choca, deja de buscar.
-		//}
-		//else if (typeid(*it) == typeid(butterfly)) {
-			//if (!(*it)->hit(tip)) ++it;
-			//else enc = true; // Si choca, deja de buscar.
-		//}
-		//else ++it;
+		if ( !(*it)->hit(tip) )
+			++it;
+		else
+			enc = true;
 	}
 
 	return enc;
@@ -205,7 +199,8 @@ void PlayState::setPoints(int pts) {
 GameObject* PlayState::addObj(GameObject* object) {
 	GameState::addObj(object);
 	auto it = sceneObjects.end();
-	sceneObjects.insert(it, static_cast<SceneObject*>(object));
+	auto sce = sceneObjects.insert(it, static_cast<SceneObject*>(object));
+	(*sce)->SetListIterator(sce);
 	return object;
 }
 
@@ -353,4 +348,10 @@ void PlayState::openGame() {
 
 	juego.close(); // Cierra el archivo.
 	//std::cout << "open";
+}
+
+void PlayState::removeObject(list<SceneObject*>::iterator punt) {
+
+	sceneObjects.erase(punt);
+
 }
