@@ -61,8 +61,10 @@ public:
 	void ArrowDied();
 
 	GameObject* addObj(GameObject* object) override;
-	
-	void removeObject(list<SceneObject*>::iterator punt);
+
+	list<GameObject*>::iterator GaRemoveObject(list<SceneObject*>::iterator puntEs, list<GameObject*>::iterator puntGa);
+
+	list<SceneObject*>::iterator EsRemoveObject(list<SceneObject*>::iterator puntEs, list<GameObject*>::iterator puntGa);
 	
 	EventHandler* addEventListener(EventHandler* listener);
 

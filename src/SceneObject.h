@@ -14,7 +14,9 @@ class SceneObject: public GameObject
 {
 private:
 
-	list<SceneObject*>::iterator punt;
+	list<SceneObject*>::iterator puntEs;
+
+	list<GameObject*>::iterator puntGa;
 
 protected:
 
@@ -56,6 +58,10 @@ public:
 
 	virtual void saveObj(ostream&);
 
-	void SetListIterator(list<SceneObject*>::iterator a);
+	void SetEsListIterator(list<SceneObject*>::iterator a);
+
+	void SetGaListIterator(list<GameObject*>::iterator a);
+
+	list<GameObject*>::iterator GetPuntGaOb();
 
 };

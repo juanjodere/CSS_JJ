@@ -74,8 +74,11 @@ void PlayState::update(int dt) {
 	for (auto it = sceneObjects.begin(); it != sceneObjects.end(); ++it) { // Los globos realizan sus cambios de estado.
 		
 		bool active = (*it)->update(dt);
-		if (!active) { // Si debe borrar un globo, lo borra.
-			it = sceneObjects.erase(it);
+		if (!active) { // Si debe borrar el objeto, lo borra.
+
+			SceneObject* p = *it;
+			it = EsRemoveObject(it, (*it)->GetPuntGaOb());
+			delete p;
 
 			if (endGame) {
 
@@ -198,9 +201,15 @@ void PlayState::setPoints(int pts) {
 
 GameObject* PlayState::addObj(GameObject* object) {
 	GameState::addObj(object);
+
 	auto it = sceneObjects.end();
 	auto sce = sceneObjects.insert(it, static_cast<SceneObject*>(object));
-	(*sce)->SetListIterator(sce);
+
+	auto obj = --gameObjects.end();
+	
+	(*sce)->SetEsListIterator(sce);
+	(*sce)->SetGaListIterator(obj);
+
 	return object;
 }
 
@@ -350,8 +359,18 @@ void PlayState::openGame() {
 	//std::cout << "open";
 }
 
-void PlayState::removeObject(list<SceneObject*>::iterator punt) {
+list<GameObject*>::iterator PlayState::GaRemoveObject(list<SceneObject*>::iterator puntEs, list<GameObject*>::iterator puntGa) {
 
-	sceneObjects.erase(punt);
+	sceneObjects.erase(puntEs);
+
+	return gameObjects.erase(puntGa);
+
+}
+
+list<SceneObject*>::iterator PlayState::EsRemoveObject(list<SceneObject*>::iterator puntEs, list<GameObject*>::iterator puntGa) {
+
+	gameObjects.erase(puntGa);
+
+	return sceneObjects.erase(puntEs); 
 
 }

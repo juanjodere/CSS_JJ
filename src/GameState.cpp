@@ -7,6 +7,7 @@ GameObject* GameState::addObj(GameObject* object) {
 
 	return object;
 }
+
 EventHandler* GameState::addEventListener(EventHandler* listener) {
 	auto it = eventHandlers.end();
 	eventHandlers.insert(it, listener);
@@ -22,10 +23,11 @@ Game* GameState::getGame() const {
 GameState::~GameState() {
 
 	int i = 0;
+	auto it = gameObjects.begin();
 
-	for (auto it = gameObjects.begin(); it != gameObjects.end(); ++it) {
+	while (it != gameObjects.end()) {
 
-		(*it)->destroyThis();
+		it = (*it)->destroyThis();
 
 	}
 
