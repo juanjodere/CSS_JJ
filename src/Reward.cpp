@@ -21,6 +21,42 @@ bool Reward::update(float dt) {
 	
 	return !destroy;
 }
+Reward::Reward(GameState* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado) {
+
+	char clave = juegoGuardado.get();
+	string c;
+	while (clave != ' ')
+	{
+		c += clave;
+		clave = juegoGuardado.get();
+	}
+	string anim_str;
+	clave = juegoGuardado.get();
+	while (clave != ' ' && clave != '\n')
+	{
+		anim_str += clave;
+		clave = juegoGuardado.get();
+	}
+	string action_str;
+	clave = juegoGuardado.get();
+	while (clave != ' ' && clave != '\n')
+	{
+		action_str += clave;
+		clave = juegoGuardado.get();
+	}
+	string destroy_str;
+	clave = juegoGuardado.get();
+	while (clave != ' ' && clave != '\n')
+	{
+		destroy_str += clave;
+		clave = juegoGuardado.get();
+	}
+	SceneObject::animIndex = stoi(c);
+	ciclAnimAct = stof(anim_str);
+	action = Type(stoi(action_str));
+	destroy = stoi(destroy_str);
+
+};
 
 void Reward::destroyThis() {
 	delete this;
@@ -48,6 +84,10 @@ bool Reward::hit(const Rectangle& tip) {
 	
 }
 
-void Reward::saveObj(ostream& o) {
+void Reward::saveObj(ostream& archivo) {
 
+	archivo << "R";
+	MobileObject::saveObj(archivo);
+	archivo << " " << SceneObject::animIndex << " " << ciclAnimAct;
+	archivo << " " << action << " " << destroy << "\n";
 }

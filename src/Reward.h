@@ -42,7 +42,7 @@ public:
 
 	virtual bool hit(const Rectangle&) override;
 
-	virtual void saveObj(ostream&);
+	void saveObj(ostream&);
 
 };
 

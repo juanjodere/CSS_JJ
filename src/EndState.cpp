@@ -57,10 +57,14 @@ void EndState::update(int dt) {
 
 void EndState::render() const {
 
+	SDL_SetRenderDrawColor(game->getRenderer(), 0, 190, 80, 0);
+	SDL_RenderClear(game->getRenderer());
+
 	for (auto it = gameObjects.begin(); it != gameObjects.end(); ++it) {
 		(*it)->render();
 	}
 
+	SDL_RenderPresent(game->getRenderer());
 }
 
 void EndState::handleEvent(const SDL_Event& event) {

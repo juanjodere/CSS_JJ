@@ -289,7 +289,7 @@ void PlayState::saveGame(string filePath) {
 	ofstream juego;
 	juego.open(/*game->getSAVERoot() + string*/(filePath), std::ofstream::out | std::ofstream::trunc);
 
-	if (!juego.is_open()) throw FileNotFoundError(game->getSAVERoot() + string("partidaGuardada.txt")); // Excepción
+	if (!juego.is_open()) throw FileNotFoundError(filePath + " no encontrado"); // Excepción
 	else {
 
 		try {
@@ -301,7 +301,7 @@ void PlayState::saveGame(string filePath) {
 			}
 		}
 		catch (GameError error) {
-			throw FileFormatError(game->getSAVERoot() + string("partidaGuardada.txt"), 3);
+			throw FileFormatError((filePath + " no encontrado"), 3);
 		}
 	}
 	juego.close(); // Cierra el archivo.
@@ -311,11 +311,18 @@ void PlayState::openGame(string filePath) {
 	ifstream juego;
 	juego.open(filePath); // Abre el archivo.
 
-	if (!juego.is_open()) throw new FileNotFoundError(game->getSAVERoot() + string("partidaGuardada.txt")); // Excepción
+	if (!juego.is_open()) throw new FileNotFoundError(filePath + " no encontrado"); // Excepción
 	else {
 
 		try {
-			gameObjects.clear();
+			auto it = gameObjects.begin();
+			while (it != gameObjects.end()) {
+
+				auto temp = ++it;
+				(*--it)->destroyThis();
+				it = temp;
+
+			}
 			sceneObjects.clear();
 			eventHandlers.clear();
 
@@ -353,31 +360,28 @@ void PlayState::openGame(string filePath) {
 			while (!juego.fail()) { // Mientras siga abierto.
 				clave = juego.get();
 				if (clave == 'B') {
-					addObj(new Balloon(this, game->getTexture(game->BALLOON), juego));
-					//std::cout << " Bya ";
+					addObj(new Balloon(this, game->getTexture(game->BALLOON), juego)); 
 				}
 				else if (clave == 'A') {
 					flecha* newFlecha = new flecha(this, game->getTexture(game->ARROW), juego);
 					addObj(newFlecha);
-					//newFlecha->update(0);
-					//newFlecha->render();
 				}
 				else if (clave == 'M') {
 					addObj(new butterfly(this, game->getTexture(game->BUTTERFLY), juego));
 				}
+				else if (clave == 'R') {
+					addObj(new Reward(this, game->getTexture(game->REWARD), juego));
+				}
 				else juego.get();
 			}
 
-			//update(0);
-			//render();
 		}
 		catch (GameError error) {
-			throw FileFormatError(string("partidaGuardada.txt"), 3);
+			throw FileFormatError(filePath + " no encontrado", 3);
 		}
 	}
 
 	juego.close(); // Cierra el archivo.
-	//std::cout << "open";
 }
 
 void PlayState::removeObject(list<SceneObject*>::iterator puntEs, list<GameObject*>::iterator puntGa) {
