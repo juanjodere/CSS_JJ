@@ -21,15 +21,16 @@ Game* GameState::getGame() const {
 }
 
 GameState::~GameState() {
-
-	int i = 0;
+	
 	auto it = gameObjects.begin();
-
 	while (it != gameObjects.end()) {
 
-		it = (*it)->destroyThis();
+		auto temp = ++it;
+		(*--it)->destroyThis();
+		it = temp;
 
 	}
 
 	game = nullptr;
+	
 }
