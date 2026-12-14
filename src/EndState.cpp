@@ -1,10 +1,16 @@
 #include "EndState.h"
-
+#include "UIObject.h"
 
 EndState::EndState(Game* game, int level, int points) : GameState(game), lvl(level), pts(points) {
-
+	
 	float wW = Game::WINDOW_WIDTH;
 	float wH = Game::WINDOW_HEIGHT;
+
+	float wordWidth = 100;
+	float wordHeigth = 50;
+
+	float numWidth = 50;
+	float numHeigth = 50;
 
 	Button* volverPart = new Button((this), game->getTexture(game->LBL_VOLVER_MENU), Point2D<float>{wW / 2 - wW / 8, wH * 3 / 5 - wW / 32}, wW / 4, wW / 16);
 	addObj(volverPart);
@@ -28,6 +34,27 @@ EndState::EndState(Game* game, int level, int points) : GameState(game), lvl(lev
 
 	});
 
+	addObj(new UIObject((this), game->getTexture(game->SCORE), Point2D<float>{wW / 8, wH /4}, wordWidth , wordHeigth));
+	addObj(new UIObject((this), game->getTexture(game->LEVEL), Point2D<float>{ 4 * (wW / 8), wH / 4}, wordWidth, wordHeigth));
+
+	addObj(new UIObject((this), game->getTexture(game->DIGITS), Point2D<float>{ 4 * (wW / 8) + wordWidth, wH / 4}, numWidth, numHeigth, level));
+
+	bool end = false;
+	int actDig = 0;
+	int numCifs = 0;
+	while (!end) {
+
+		actDig = pts % 10;
+		pts /= 10;
+
+		++numCifs;
+
+		addObj(new UIObject((this), game->getTexture(game->DIGITS), Point2D<float>{ 4 * (wW / 8) - numCifs * numWidth, wH / 4}, numWidth, numHeigth, actDig));
+
+
+		end = pts == 0;
+
+	}
 }
 
 void EndState::saveState(string filePath) {

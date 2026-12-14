@@ -3,7 +3,7 @@
 #pragma once
 
 #include "SceneObject.h"
-#include "EventHandler.h"
+#include "eventHandler.h"
 
 //Declaracioón anticipada
 class PlayState;

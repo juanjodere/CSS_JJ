@@ -39,7 +39,10 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	{"volverAlMenu.png",1,1},
 	{"menuBackground.png",1,1},
 	{ "rewards.png", 10, 8},
-	{"pauseBackground.png",1,1}
+	{"pauseBackground.png",1,1},
+	{"puntuacion.png", 1, 1},
+	{ "nivel.png", 1, 1 },
+	{ "digits.png", 1, 10 }
 };
 
 // Guardan unidades de tiempo:
@@ -52,6 +55,7 @@ const char* Title = WINDOW_TITLE;
 Game::Game()
   : exit(false)
 {
+
 	// Carga SDL y crea la ventana con su renderizador
 	if (!SDL_Init(SDL_INIT_VIDEO))
 		throw new SDLError(); // Excepción

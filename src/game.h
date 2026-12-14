@@ -10,7 +10,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include "GameStateMachine.h"
+#include "gameStateMachine.h"
 #include "FileFormatError.h"
 #include "SDLError.h"
 #include "FileNotFoundError.h"
@@ -49,6 +49,9 @@ public:
 		MENU_BACKGROUND,
 		REWARD,
 		PAUSE_BACKGROUND,
+		SCORE,
+		LEVEL,
+		DIGITS,
 		NUM_TEXTURES
 	};
 
