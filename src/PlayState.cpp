@@ -32,6 +32,7 @@ PlayState::PlayState(Game* game, int nivel, int puntos) : GameState(game), numIn
 	float wH = Game::WINDOW_HEIGHT;
 
 	background = new ImageObject(this, game->getTexture(game->PAUSE_BACKGROUND), Point2D<float>{0, 0}, wW, wH, 0);
+	addOnlyObj(background);
 	// Crear los objetos del juego
 	Jugador = new Arco(this, game->getTexture(game->BOW), { 0,250 }, 90, 90, { 0, 0.5 });
 	addObj(Jugador);
@@ -222,6 +223,10 @@ void PlayState::setPoints(int pts) {
 	points += pts;
 }
 
+GameObject* PlayState::addOnlyObj(GameObject* object) {
+	return GameState::addObj(object);
+}
+
 GameObject* PlayState::addObj(GameObject* object) {
 	GameState::addObj(object);
 
@@ -387,6 +392,7 @@ void PlayState::removeObject(list<SceneObject*>::iterator puntEs, list<GameObjec
 	gameObjects.erase(puntGa);
 
 }
+
 void PlayState::renderPrePause(bool pausa) {
 
 	pause = pausa;

@@ -75,6 +75,8 @@ public:
 
 	GameObject* addObj(GameObject* object) override;
 
+	GameObject* addOnlyObj(GameObject* object);
+
 	void removeObject(list<SceneObject*>::iterator puntEs, list<GameObject*>::iterator puntGa);
 	
 	EventHandler* addEventListener(EventHandler* listener);
