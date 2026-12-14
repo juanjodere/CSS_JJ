@@ -1,12 +1,14 @@
 
 #include "PlayState.h"
 #include "EndState.h"
+#include "PauseState.h"
 #include "Arco.h"
 #include "butterfly.h"
 #include "flecha.h"
 #include "Balloon.h"
 #include "Button.h"
 #include "Reward.h"
+#include "ImageObject.h"
 #include <random>
 
 //Random Generator
@@ -27,6 +29,7 @@ PlayState::PlayState(Game* game, int nivel, int puntos) : GameState(game), numIn
 	float wW = Game::WINDOW_WIDTH;
 	float wH = Game::WINDOW_HEIGHT;
 
+	background = new ImageObject(this, game->getTexture(game->PAUSE_BACKGROUND), Point2D<float>{0, 0}, wW, wH, 0);
 	// Crear los objetos del juego
 	Jugador = new Arco(this, game->getTexture(game->BOW), { 0,250 }, 90, 90, { 0, 0.5 });
 	addObj(Jugador);
@@ -88,6 +91,7 @@ void PlayState::update(int dt) {
 		}
 
 	}
+	background->update(dt);
 
 	ballTimeCount += dt; // Actualiza el tiempo para que se cree otro globo.
 	if (ballTimeCount >= baldelay) {
@@ -99,14 +103,28 @@ void PlayState::update(int dt) {
 }
 
 void PlayState::render() const {
-	
+
+
+	SDL_SetRenderDrawBlendMode(game->getRenderer(), SDL_BLENDMODE_BLEND);
+	SDL_SetRenderDrawColor(game->getRenderer(), 0, 190, 80, 0);
+	SDL_RenderClear(game->getRenderer());
+
 	for (auto it = sceneObjects.begin(); it != sceneObjects.end(); ++it) {
 		(*it)->render();
 	}
 
+	if (pause) background->render();
+
+	SDL_RenderPresent(game->getRenderer());
 }
 
 void PlayState::handleEvent(const SDL_Event& event) {
+
+	if (pause) {
+		game->pushState(new PauseState(game, this));
+		update(0);
+		render();
+	}
 
 	for (auto it = eventHandlers.begin(); it != eventHandlers.end(); ++it) {
 		(*it)->handleEvent(event);
@@ -122,7 +140,7 @@ void PlayState::createButterfly(Point2D<float> origin) {
 	if (vel.getY() == 0)
 		vel = { vel.getX(), 1 };
 
-	addObj(new butterfly(this, game->getTexture(game->BUTTERFLY), origin, 90, 20, { 0.25f * vel.getX(), 0.25f * vel.getY() }, 0));
+	addObj(new butterfly(this, game->getTexture(game->BUTTERFLY), origin, 30, 30, { 0.25f * vel.getX(), 0.25f * vel.getY() }, 0));
 }
 
 // Crea una recompensa en posy con el tipo en función del número recibido en type.
@@ -243,18 +261,26 @@ void PlayState::LoadLevel(const string& entrada) {
 	guardado.close(); // Cierra el archivo.
 }
 
-void PlayState::saveGame() {
+void PlayState::saveState(string filePath) {
+
+	saveGame(filePath);
+}
+
+void PlayState::loadState(string filePath) {
+
+	openGame(filePath);
+}
+
+void PlayState::saveGame(string filePath) {
 	ofstream juego;
-	juego.open(game->getSAVERoot() + string("partidaGuardada.txt"), std::ofstream::out | std::ofstream::trunc);
+	juego.open(/*game->getSAVERoot() + string*/(filePath), std::ofstream::out | std::ofstream::trunc);
 
 	if (!juego.is_open()) throw FileNotFoundError(game->getSAVERoot() + string("partidaGuardada.txt")); // Excepción
 	else {
 
 		try {
 
-			juego << "N " << Nivel << " P " << points;
-			//juego << " X " << Jugador->getX() << " Y " << Jugador->getY() << "\n";
-
+			juego << "N " << Nivel << " P " << points << "\n";
 
 			for (auto it = sceneObjects.begin(); it != sceneObjects.end(); ++it) {
 				(*it)->saveObj(juego);
@@ -267,16 +293,17 @@ void PlayState::saveGame() {
 	juego.close(); // Cierra el archivo.
 }
 
-void PlayState::openGame() {
+void PlayState::openGame(string filePath) {
 	ifstream juego;
-	juego.open(game->getSAVERoot() + string("partidaGuardada.txt")); // Abre el archivo.
+	juego.open(filePath); // Abre el archivo.
 
 	if (!juego.is_open()) throw new FileNotFoundError(game->getSAVERoot() + string("partidaGuardada.txt")); // Excepción
 	else {
 
-		/*try {
-			
-			objects.clear();
+		try {
+			gameObjects.clear();
+			sceneObjects.clear();
+			eventHandlers.clear();
 
 			char clave = juego.get();
 
@@ -301,57 +328,52 @@ void PlayState::openGame() {
 				}
 				points = stoi(pts);
 			}
+
 			clave = juego.get();
 
-			string plX;
-			if (clave == 'X') {
-				juego.get();
-				while (clave != ' ')
-				{
-					clave = juego.get();
-					plX += clave;
-				}
-			}
-			clave = juego.get();
-			string plY;
-			if (clave == 'Y') {
-				juego.get();
-				while (clave != ' ' && clave != '\n')
-				{
-					clave = juego.get();
-					plY += clave;
-				}
-			}
-
-			Jugador->setPos(stof(plX), stof(plY));
+			Jugador = new Arco(this, game->getTexture(game->BOW), juego);
+			addObj(Jugador);
+			addEventListener(Jugador);
 
 			//std::cout << clave;
 			while (!juego.fail()) { // Mientras siga abierto.
 				clave = juego.get();
 				if (clave == 'B') {
-					objects.push_back(new Balloon(this, getTexture(BALLOON), juego));
+					addObj(new Balloon(this, game->getTexture(game->BALLOON), juego));
 					//std::cout << " Bya ";
 				}
 				else if (clave == 'A') {
-					objects.push_back(new flecha(this, getTexture(ARROW), juego));
+					flecha* newFlecha = new flecha(this, game->getTexture(game->ARROW), juego);
+					addObj(newFlecha);
+					//newFlecha->update(0);
+					//newFlecha->render();
 				}
 				else if (clave == 'M') {
-					objects.push_back(new butterfly(this, getTexture(BUTTERFLY), juego));
+					addObj(new butterfly(this, game->getTexture(game->BUTTERFLY), juego));
 				}
 				else juego.get();
 			}
+
+			//update(0);
+			//render();
 		}
 		catch (GameError error) {
-			throw FileFormatError(SAVE_ROOT + string("partidaGuardada.txt"), 3);
-		}*/
+			throw FileFormatError(string("partidaGuardada.txt"), 3);
+		}
 	}
 
 	juego.close(); // Cierra el archivo.
 	//std::cout << "open";
 }
 
+
+
 void PlayState::removeObject(list<SceneObject*>::iterator punt) {
 
 	sceneObjects.erase(punt);
 
+}
+void PlayState::renderPrePause(bool pausa) {
+
+	pause = pausa;
 }

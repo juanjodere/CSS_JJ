@@ -8,11 +8,11 @@ class PauseState : public GameState
 {
 private:
 
-
+	GameState* prevState;
 
 public:
 
-	PauseState(Game* game);
+	PauseState(Game* game, GameState* prevState);
 
 	~PauseState();
 
@@ -21,6 +21,10 @@ public:
 	void render() const override;
 
 	void handleEvent(const SDL_Event& event) override;
+
+	void saveState(string filename) override;
+
+	void loadState(string filename) override;
 
 };
 

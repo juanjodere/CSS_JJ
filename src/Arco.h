@@ -32,6 +32,8 @@ public:
 		frameIndex = descargado;
 	};
 
+	Arco(GameState* game, Texture* myTexture, istream& juegoGuardado);
+
 	~Arco();
 
 	void move(Vector2D<float> vel, float dir, int dt); // Realiza el movimiento del objeto cambiando la posición del rect pos en función de la velocidad, dirección y deltaTime.
@@ -51,5 +53,7 @@ public:
 	float getY();
 
 	void setPos(float x, float y);
+
+	void saveObj(ostream& archivo);
 
 };

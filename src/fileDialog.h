@@ -56,6 +56,7 @@ public:
 	// Métodos heredados de GameObject
 	void render() const override;
 	bool update(float delta) override;
+	void destroyThis() override;
 };
 
 #endif // FILE_DIALOG_H

@@ -11,6 +11,8 @@ private:
 
 	Callback cb;
 
+	SDL_Color color;
+
 public:
 
 	~Button();

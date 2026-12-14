@@ -5,9 +5,6 @@
 // Se mueve, y comprueba si ha habido colisión con algún globo.
 // Si ha salido de la ventana, devuelve false para que el Game lo destruya.
 bool flecha::update(float dt) {
-	MobileObject::update(dt);
-	float tip_width = width / 2; // Colisión de la punta de la flecha.
-	getState()->checkCollison(Rectangle({tip_width + pos.getTopLeftCorner().getX(), pos.getTopLeftCorner().getY()}, tip_width, pos.getHeight())); // Envia rectángulo de la punta de flecha a ver si colisiona.
 	if (pos.getTopLeftCorner().getX() > Game::WINDOW_WIDTH) {
 		getState()->ArrowDied();
 		return false; // Si se sale de la pantalla se elimina.
@@ -16,10 +13,18 @@ bool flecha::update(float dt) {
 		getState()->ArrowDied();
 		return false; // Si se sale de la pantalla se elimina.
 	}
+	else MobileObject::update(dt);
+	float tip_width = width / 2; // Colisión de la punta de la flecha.
+	getState()->checkCollison(Rectangle({tip_width + pos.getTopLeftCorner().getX(), pos.getTopLeftCorner().getY()}, tip_width, pos.getHeight())); // Envia rectángulo de la punta de flecha a ver si colisiona.
+	
 	return true;
 
 }
 
+flecha::flecha(GameState* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado) {
+
+	SceneObject::animIndex = 0;
+};
 void flecha::destroyThis() {
 	delete this;
 }

@@ -16,7 +16,7 @@ public:
 		MobileObject(myGame, myTexture, myPos, myWidht, myHeight, myVel)
 	{};
 
-	flecha(GameState* game, Texture* myTexture, istream& juegoGuardado) : MobileObject(game, myTexture, juegoGuardado) { };
+	flecha(GameState* game, Texture* myTexture, istream& juegoGuardado);
 	
 	virtual void destroyThis() override;
 

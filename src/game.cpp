@@ -38,7 +38,8 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	{"salir.png",1,1},
 	{"volverAlMenu.png",1,1},
 	{"menuBackground.png",1,1},
-	{ "rewards.png", 10, 8}
+	{ "rewards.png", 10, 8},
+	{"pauseBackground.png",1,1}
 };
 
 // Guardan unidades de tiempo:
@@ -95,14 +96,12 @@ Game::~Game()
 void
 Game::render() const
 {
-	SDL_RenderClear(renderer);
-
-	SDL_SetRenderDrawColor(renderer, 0, 190, 80, 0);
+	//SDL_RenderClear(renderer);
 
 	// Delega a los métodos de la maquina de estados
 	GameStateMachine::render();
 
-	SDL_RenderPresent(renderer);
+	//SDL_RenderPresent(renderer);
 }
 
 // Delega a los métodos de la maquina de estados

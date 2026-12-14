@@ -1,5 +1,6 @@
 #include "MainMenuState.h"
 #include "Button.h"
+#include "fileDialog.h"
 #include "PlayState.h"
 
 
@@ -18,9 +19,11 @@ void MainMenuState::update(int dt) {
 }
 void MainMenuState::render() const {
 
+	SDL_RenderClear(game->getRenderer());
 	for (auto it = gameObjects.begin(); it != gameObjects.end(); ++it) {
 		(*it)->render();
 	}
+	SDL_RenderPresent(game->getRenderer());
 
 }
 
@@ -36,7 +39,11 @@ MainMenuState::MainMenuState(Game* game) : GameState(game){
 
 	float wW = Game::WINDOW_WIDTH;
 	float wH = Game::WINDOW_HEIGHT;
-    background = new ImageObject(this, game->getTexture(game->MENU_BACKGROUND), Point2D<float>{0, 0}, wW, wH);
+
+	FileDialog* dialog = new FileDialog(this, "../assets/savedgames/");
+	addObj(dialog);
+    
+	background = new ImageObject(this, game->getTexture(game->MENU_BACKGROUND), Point2D<float>{0, 0}, wW, wH);
 	addObj(background);
 
 	Button* nuevaPart = new Button((this), game->getTexture(game->LBL_NUEVA_PART), Point2D<float>{wW/2 - wW/8, wH*2/5 - wW / 32}, wW / 4, wW / 16);
@@ -52,9 +59,13 @@ MainMenuState::MainMenuState(Game* game) : GameState(game){
 	addObj(cargarPart);
 	addEventListener(cargarPart);
 
-	cargarPart->connect([this](Game* game) {
+	cargarPart->connect([this, dialog](Game* game) {
 
-		//Abrir file dialog??
+		PlayState* playState = new PlayState(game);
+		dialog->openFile([this, playState, game](string str) {
+			playState->loadState(str);
+			game->pushState(playState);
+		});
 
 	});
 	Button* salir = new Button((this), game->getTexture(game->LBL_SALIR), Point2D<float>{wW / 2 - wW / 16, wH * 4 / 5 - wW / 32}, wW / 8, wW / 16);
@@ -66,4 +77,12 @@ MainMenuState::MainMenuState(Game* game) : GameState(game){
 		game->appExit();
 
 	});
+}
+
+void MainMenuState::saveState(string filePath) {
+	
+}
+
+void MainMenuState::loadState(string filePath) {
+
 }

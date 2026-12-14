@@ -6,6 +6,7 @@
 // Mueve el rectángulo pos del arco en función de la velocidad, la dirección, y el tiempo desde el último movimiento.
 bool
 Arco::update(float dt) {
+
 	move(vel, dir, dt);
 
 	return true;
@@ -55,7 +56,7 @@ Arco::handleEvent(const SDL_Event& event) {
 			if (descargado) { descargado = false; frameIndex = descargado; }
 		}
 		else if (keys[SDL_SCANCODE_ESCAPE]) {
-			gameState->getGame()->pushState(new PauseState(gameState->getGame()));
+			getState()->renderPrePause(true);
 		}
 	}
 	else dir = 0;
@@ -74,7 +75,53 @@ Arco::handleEvent(const SDL_Event& event) {
 		}
 	}
 }
-
+Arco::Arco(GameState* game, Texture* myTexture, istream& juegoGuardado) : SceneObject(game, myTexture, juegoGuardado) {
+	
+	//char clave = juegoGuardado.get();
+	string u_str;
+	char clave = juegoGuardado.get();
+	while (clave != ' ')
+	{
+		u_str += clave;
+		clave = juegoGuardado.get();
+	}
+	string v_str;
+	clave = juegoGuardado.get();
+	while (clave != ' ' && clave != '\n')
+	{
+		v_str += clave;
+		clave = juegoGuardado.get();
+	}
+	string bool_str;
+	clave = juegoGuardado.get();
+	while (clave != ' ')
+	{
+		bool_str += clave;
+		clave = juegoGuardado.get();
+	}
+	string dir_str;
+	clave = juegoGuardado.get();
+	while (clave != ' ' && clave != '\n')
+	{
+		dir_str += clave;
+		clave = juegoGuardado.get();
+	}
+	string flechas_str;
+	clave = juegoGuardado.get();
+	while (clave != ' ' && clave != '\n')
+	{
+		flechas_str += clave;
+		clave = juegoGuardado.get();
+	}
+	float u = stof(u_str);
+	float v = stof(v_str);
+	descargado = stoi(bool_str);
+	dir = stoi(dir_str);
+	numFlechas = stoi(flechas_str);
+	vel = { u, v };
+	SceneObject::animIndex = 0;
+	SceneObject::frameIndex = descargado;
+};
 void Arco::setNumArrows(int na) {
 	numFlechas = na;
 }
@@ -97,6 +144,12 @@ void Arco::setPos(float x, float y) {
 
 void Arco::destroyThis() {
 	delete this;
+}
+void Arco::saveObj(ostream& archivo) {
+	archivo << "J";
+	SceneObject::saveObj(archivo);
+	archivo << vel.getX() << " " << vel.getY() << " " << descargado;
+	archivo << " " << dir << " " << numFlechas << "\n";
 }
 
 Arco::~Arco() {

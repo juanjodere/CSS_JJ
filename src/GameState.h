@@ -41,6 +41,10 @@ public:
 
 	virtual	void handleEvent(const SDL_Event& event) = 0;
 
+	virtual	void saveState(string filename) = 0;
+
+	virtual	void loadState(string filename) = 0;
+
 	Game* getGame() const;
 
 	virtual GameObject* addObj(GameObject* object);

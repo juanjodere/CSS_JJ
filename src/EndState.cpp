@@ -30,6 +30,14 @@ EndState::EndState(Game* game, int level, int points) : GameState(game), lvl(lev
 
 }
 
+void EndState::saveState(string filePath) {
+
+}
+
+void EndState::loadState(string filePath) {
+
+}
+
 EndState::~EndState() {
 
 

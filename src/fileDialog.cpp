@@ -80,6 +80,12 @@ FileDialog::update(float delta)
 		callback(lastPath);
 		callback = nullptr;
 	}
-
+	
 	return true;
+}
+
+void
+FileDialog::destroyThis()
+{
+	// No pinta nada
 }

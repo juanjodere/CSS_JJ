@@ -24,5 +24,9 @@ public:
 
 	void handleEvent(const SDL_Event& event) override;
 
+	void saveState(string filename) override;
+
+	void loadState(string filename) override;
+
 };
 

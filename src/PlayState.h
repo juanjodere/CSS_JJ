@@ -3,6 +3,7 @@
 #include "GameState.h"
 #include "game.h"
 #include "SceneObject.h"
+//#include "ImageObject.h"
 
 using namespace std;
 
@@ -13,6 +14,7 @@ class flecha;
 class Arco;
 class Balloon;
 class butterfly;
+class ImageObject;
 
 class PlayState : public GameState
 {
@@ -36,11 +38,20 @@ private:
 
 	bool endGame;
 
+	bool pause = false;
+
+	ImageObject* background;
+
 	void createBalloon(Point2D<float> origin);
 
 	void createButterfly(Point2D<float> origin);
 	
 	void initButterfly();
+
+	// Guarda el archivo de un nivel.
+	void saveGame(string filePath);
+	// Carga el archivo de una partida.
+	void openGame(string filePath);
 
 public:
 
@@ -78,11 +89,13 @@ public:
 	
 	void setPoints(int pts);
 
+	void renderPrePause(bool pausa);
+
 	// Carga el archivo de un nivel.
 	void LoadLevel(const string& entrada);
-	// Carga el archivo de un nivel.
-	void saveGame();
-	// Carga el archivo de una partida.
-	void openGame();
+
+	void saveState(string filePath) override;
+	
+	void loadState(string filePath) override;
 };
 
