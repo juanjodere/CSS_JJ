@@ -2,11 +2,11 @@
 
 bool Reward::update(float dt) {
 	MobileObject::update(dt);
-
+	
 	if (pos.getTopLeftCorner().getY() >= Game::WINDOW_HEIGHT) {
 		return false;
 	}
-
+	
 	if (ciclAnimAct >= CICLES_BETWEEN_FRAMES) {
 		frameIndex++;
 
@@ -18,8 +18,8 @@ bool Reward::update(float dt) {
 
 	}
 	else ciclAnimAct += dt;
-
-	return destroy;
+	
+	return !destroy;
 }
 
 void Reward::destroyThis() {

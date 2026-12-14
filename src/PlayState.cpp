@@ -24,6 +24,8 @@ int ballTimeCount = 0;
 bool partidaCargada = false;
 bool btf = false;
 
+PlayState::~PlayState() {}
+
 PlayState::PlayState(Game* game, int nivel, int puntos) : GameState(game), numIniFlechas(5), numButterflies(5), Nivel(nivel), points(puntos), endGame(false) {
 
 	float wW = Game::WINDOW_WIDTH;
@@ -74,11 +76,16 @@ void PlayState::OnAddingArrows(int ar) {
 
 void PlayState::update(int dt) {
 
-	for (auto it = sceneObjects.begin(); it != sceneObjects.end(); ++it) { // Los globos realizan sus cambios de estado.
+	auto it = sceneObjects.begin();
+
+	while (it != sceneObjects.end()) { // Los globos realizan sus cambios de estado.
 		
 		bool active = (*it)->update(dt);
-		if (!active) { // Si debe borrar un globo, lo borra.
-			it = sceneObjects.erase(it);
+		if (!active) { // Si debe borrar el objeto, lo borra.
+
+			auto temp = it;
+			++it;
+			delete* temp;
 
 			if (endGame) {
 
@@ -89,6 +96,7 @@ void PlayState::update(int dt) {
 			if (it == sceneObjects.end()) it--;
 
 		}
+		else ++it;
 
 	}
 	background->update(dt);
@@ -216,9 +224,15 @@ void PlayState::setPoints(int pts) {
 
 GameObject* PlayState::addObj(GameObject* object) {
 	GameState::addObj(object);
+
 	auto it = sceneObjects.end();
 	auto sce = sceneObjects.insert(it, static_cast<SceneObject*>(object));
-	(*sce)->SetListIterator(sce);
+
+	auto obj = --gameObjects.end();
+	
+	(*sce)->SetEsListIterator(sce);
+	(*sce)->SetGaListIterator(obj);
+
 	return object;
 }
 
@@ -366,11 +380,11 @@ void PlayState::openGame(string filePath) {
 	//std::cout << "open";
 }
 
+void PlayState::removeObject(list<SceneObject*>::iterator puntEs, list<GameObject*>::iterator puntGa) {
 
+	sceneObjects.erase(puntEs);
 
-void PlayState::removeObject(list<SceneObject*>::iterator punt) {
-
-	sceneObjects.erase(punt);
+	gameObjects.erase(puntGa);
 
 }
 void PlayState::renderPrePause(bool pausa) {

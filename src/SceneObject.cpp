@@ -8,7 +8,7 @@
 SceneObject::~SceneObject() {
 	text = nullptr;
 
-	getState()->removeObject(punt);
+	getState()->removeObject(puntEs, puntGa);
 };
 
 PlayState* SceneObject::getState() {
@@ -87,6 +87,14 @@ void SceneObject::saveObj(ostream& archivo) {
 	archivo << " " << width << " " << height << " ";
 }
 
-void SceneObject::SetListIterator(list<SceneObject*>::iterator a) {
-	punt = a;
+void SceneObject::SetEsListIterator(list<SceneObject*>::iterator a) {
+	puntEs = a;
+}
+
+void SceneObject::SetGaListIterator(list<GameObject*>::iterator a) {
+	puntGa = a;
+}
+
+list<GameObject*>::iterator SceneObject::GetPuntGaOb() {
+	return puntGa;
 }

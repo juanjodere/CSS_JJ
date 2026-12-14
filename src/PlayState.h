@@ -55,6 +55,8 @@ private:
 
 public:
 
+	~PlayState();
+
 	PlayState(Game* game, int nivel = 1, int puntos = 0);
 
 	void update(int dt) override;
@@ -72,8 +74,8 @@ public:
 	void ArrowDied();
 
 	GameObject* addObj(GameObject* object) override;
-	
-	void removeObject(list<SceneObject*>::iterator punt);
+
+	void removeObject(list<SceneObject*>::iterator puntEs, list<GameObject*>::iterator puntGa);
 	
 	EventHandler* addEventListener(EventHandler* listener);
 
