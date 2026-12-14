@@ -11,7 +11,7 @@ private:
 
 	Callback cb;
 
-	SDL_Color color;
+	SDL_Color color = { 255, 255, 255, 255 };
 
 public:
 
