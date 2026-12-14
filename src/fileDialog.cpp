@@ -87,5 +87,5 @@ FileDialog::update(float delta)
 void
 FileDialog::destroyThis()
 {
-	// No pinta nada
+	delete this;
 }
